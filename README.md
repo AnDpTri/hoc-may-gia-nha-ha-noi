@@ -33,6 +33,8 @@ Mở http://127.0.0.1:7860. Demo cần các file `ket_qua/demo*`.
 .venv\Scripts\python thi_nghiem\chay.py kfold dac_trung tham_so hoc_dan moc_gia
 .venv\Scripts\python thi_nghiem\cuoi.py
 .venv\Scripts\python thi_nghiem\ve_ket_qua.py
+.venv\Scripts\python thi_nghiem\ve_them.py
+.venv\Scripts\python thi_nghiem\sinh_bang.py
 ```
 
 Máy có card NVIDIA thì học bằng GPU, không có thì tự chuyển sang CPU và chậm hơn. Seed cố định là 42 (43 khi tách tập valid). CatBoost trên GPU có thể lệch rất nhỏ giữa các lần chạy.

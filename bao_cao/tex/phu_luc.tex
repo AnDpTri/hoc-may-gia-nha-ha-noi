@@ -22,6 +22,8 @@ Sau đó mở \url{http://127.0.0.1:7860} để dùng chương trình minh họa
                                         hoc_dan moc_gia
 .venv\Scripts\python thi_nghiem\cuoi.py
 .venv\Scripts\python thi_nghiem\ve_ket_qua.py
+.venv\Scripts\python thi_nghiem\ve_them.py
+.venv\Scripts\python thi_nghiem\sinh_bang.py
 \end{verbatim}}
 
 Lệnh \texttt{chay.py} được viết trên một dòng. Các notebook từ 01 đến 16 giải thích từng bước; nội dung từng notebook được ghi trong file \texttt{README.md}. Số ngẫu nhiên được cố định (42, riêng bước tách tập valid là 43).
@@ -34,20 +36,46 @@ Bảng dưới tóm tắt nhật ký làm lại đề tài, ngày 27/12/2026. C�
 \hline
 \textbf{Bước} & \textbf{Việc đã làm} & \textbf{Quyết định}\\ \hline
 \endhead
-1--2 & Tìm dữ liệu giá bán thật, chưa tìm được bộ từng căn của Việt Nam; dùng dữ liệu giá rao TiniX và làm lại từ dữ liệu gốc & Sinh viên\\ \hline
-3--4 & Xem bảng gốc; tách theo loại trước khi đếm ô trống & Sinh viên\\ \hline
+1--2 & Tìm dữ liệu giá giao dịch, chưa tìm được bộ từng căn của Việt Nam; dùng dữ liệu giá rao TiniX và làm lại từ dữ liệu gốc & Sinh viên\\ \hline
+3--4 & Xem bảng gốc; tách theo loại trước khi đếm giá trị thiếu & Sinh viên\\ \hline
 5--6 & Chỉ giữ Hà Nội, TP.HCM, Đà Nẵng và ba loại chung cư, nhà, đất & Sinh viên\\ \hline
-7--8 & Tìm giá trị vô lý; bỏ tin không có giá & Sinh viên\\ \hline
+7--8 & Tìm giá trị bất hợp lý; bỏ tin không có giá & Sinh viên\\ \hline
 9--10 & Kiểm tra vai trò của tên dự án; chọn cột riêng cho từng loại & Sinh viên\\ \hline
+11 & Phác hướng trình bày phần mở đầu của slide & Sinh viên\\ \hline
 12--16 & Thử các mốc lọc giá, chuyển sang xét giá mỗi m² & Sinh viên, AI đo số liệu\\ \hline
 17--18 & So năm công thức lọc giá, chọn quy tắc Tukey trên logarit & Sinh viên, AI đề xuất\\ \hline
-19--20 & Tìm hiểu tin trùng; bỏ tin trùng trước rồi mới lọc giá & Sinh viên\\ \hline
+19--20 & Phân tích tin trùng; loại tin trùng trước khi lọc giá & Sinh viên\\ \hline
 21 & Kiểm tra diện tích, không lọc thêm & Sinh viên\\ \hline
 22, 24 & Chia tập theo địa chỉ, 70/10/20 & Sinh viên\\ \hline
-23, 25 & Chọn CatBoost làm mô hình chính; huấn luyện bản đầu và chấm trên tập test & Sinh viên\\ \hline
-26 & Phân tích lỗi bản đầu; để nguyên các tin ghi giá mỗi m² vào ô giá & Sinh viên\\ \hline
+23, 25 & Chọn CatBoost làm mô hình chính; huấn luyện bản đầu và đánh giá trên tập test & Sinh viên\\ \hline
+26 & Phân tích lỗi bản đầu; giữ nguyên các tin ghi giá mỗi m² vào trường giá & Sinh viên\\ \hline
 27 & Kiểm định chéo 5-fold & Sinh viên\\ \hline
-28 & Thêm và bớt nhóm đặc trưng, dò siêu tham số, thử mốc lọc giá, đường cong học & AI tự làm\\ \hline
-29 & Huấn luyện mô hình cuối theo cấu hình tốt nhất trên tập train và valid, chấm trên tập test & AI tự làm\\ \hline
+28 & Thêm và bớt nhóm đặc trưng, tối ưu siêu tham số, thử mốc lọc giá, đường cong học & AI tự làm\\ \hline
+29 & Huấn luyện mô hình cuối theo cấu hình tốt nhất trên tập train và valid, đánh giá trên tập test & AI tự làm\\ \hline
 30 & Làm chương trình minh họa, vẽ hình, soạn bản thảo báo cáo & AI tự làm\\ \hline
+31 & Thêm biểu đồ, chỉnh bìa và phụ lục khai báo AI & Sinh viên yêu cầu, AI làm\\ \hline
+32 & Viết thêm lý thuyết, chuyển phần dữ liệu sang Chương 2, thêm mục Thảo luận và phụ lục kết quả chi tiết & Sinh viên yêu cầu, AI làm\\ \hline
+33 & Chuẩn hóa thuật ngữ và văn phong của báo cáo & Sinh viên yêu cầu, AI làm\\ \hline
 \end{longtable}}
+
+\chapter{Khai báo sử dụng công cụ AI}
+Công cụ đã dùng là trợ lý AI Claude của Anthropic, chạy qua Claude Code. Bảng dưới ghi AI và sinh viên đã làm gì ở từng phần của đề tài.
+
+{\fontsize{11.5pt}{15pt}\selectfont
+\begin{longtable}{|>{\raggedright\arraybackslash}p{78pt}|>{\raggedright\arraybackslash}p{160pt}|>{\raggedright\arraybackslash}p{160pt}|}
+\hline
+\textbf{Phần việc} & \textbf{AI đã làm} & \textbf{Sinh viên đã làm}\\ \hline
+\endhead
+Đề tài và dữ liệu & Tìm các nguồn dữ liệu và tài liệu liên quan & Chọn đề tài; chấp nhận dùng giá rao; chọn ba thành phố và ba loại bất động sản\\ \hline
+Làm sạch dữ liệu & Viết và chạy mã, đo số liệu, đề xuất các quy tắc lọc giá & Không chấp nhận các ngưỡng thiếu căn cứ; yêu cầu xét giá theo m², dùng một công thức chung và bỏ tin trùng trước khi lọc giá; chọn quy tắc cuối\\ \hline
+Đặc trưng và chia tập & Đo tỷ lệ giá trị thiếu, viết mã chia tập & Yêu cầu xét cột riêng cho từng loại, chia tập theo địa chỉ; quyết định tỷ lệ 70/10/20\\ \hline
+Mô hình bản đầu và 5-fold & Viết mã, huấn luyện, tính sai số & Chọn một mô hình chính và baseline; yêu cầu kiểm định chéo 5-fold\\ \hline
+Cải tiến và mô hình cuối & Tự chọn và chạy các thí nghiệm thêm đặc trưng, tối ưu siêu tham số, đường cong học, mốc lọc giá; huấn luyện mô hình cuối & Yêu cầu hoàn thành theo tiêu chí đánh giá của học phần\\ \hline
+Chương trình minh họa & Viết toàn bộ mã, thử và sửa lỗi & Yêu cầu thực hiện\\ \hline
+Hình và báo cáo & Vẽ hình, soạn bản thảo toàn bộ báo cáo & Yêu cầu về nội dung, cách viết và hình; chịu trách nhiệm về bản nộp\\ \hline
+\end{longtable}}
+
+\chapter{Kết quả chi tiết}
+Các bảng dưới đây được sinh tự động từ thư mục \texttt{ket\_qua} bằng file \texttt{sinh\_bang.py} trong thư mục \texttt{thi\_nghiem}, nên số liệu khớp với kết quả đã chạy.
+
+\input{bang_chi_tiet.tex}

@@ -11,31 +11,25 @@
 \textbf{Mục tiêu} & \textbf{Kết quả}\\ \hline
 Dự đoán sát giá rao & Đạt. MAPE và MdAPE trên tập test thấp hơn baseline ở cả ba loại\\ \hline
 Kết quả ổn định & Đạt. Khoảng cách MAPE với baseline là 3,6 đến 13,1 điểm, độ lệch chuẩn của CatBoost qua 5-fold là 0,08 đến 0,96 điểm\\ \hline
-Đánh giá trung thực & Đạt. Tập test không dùng để chọn cấu hình; sai số trên căn chưa gặp được báo riêng\\ \hline
-So sánh được ba loại & Đạt. Chung cư dễ đoán nhất, đất khó nhất\\ \hline
+Đánh giá trung thực & Đạt. Tập test không dùng để chọn cấu hình; sai số trên mẫu chưa gặp được báo riêng\\ \hline
+So sánh được ba loại & Đạt. Chung cư dễ dự đoán nhất, đất khó nhất\\ \hline
 \end{tabular}
 \end{table}
 
-Hai câu hỏi ở phần Mở đầu được trả lời như sau:
-\begin{itemize}
-\item So với cách nhẩm giá theo khu vực, CatBoost giảm MAPE từ 15,3 xuống 10,7\% ở chung cư, từ 30,2 xuống 22,6\% ở nhà và từ 51,6 xuống 35,5\% ở đất.
-\item Chung cư dễ dự đoán nhất, vì tên dự án cho biết nhiều về giá và các căn trong một dự án khá giống nhau. Đất khó nhất: tin đất có ít thông tin, lại thiếu những yếu tố có thể rất quan trọng như loại đất.
-\end{itemize}
+So với cách ước lượng giá theo khu vực, CatBoost giảm MAPE từ 15,3 xuống 10,7\% ở chung cư, từ 30,2 xuống 22,5\% ở nhà và từ 51,6 xuống 35,5\% ở đất.
+
+Trong ba loại, chung cư dễ dự đoán nhất, vì tên dự án cho biết nhiều về giá và các căn trong một dự án khá giống nhau. Đất khó dự đoán nhất do tin đất có ít thông tin, lại thiếu những yếu tố có thể rất quan trọng như loại đất.
 
 \section*{2. Hạn chế}
-\begin{itemize}
-\item Mô hình học từ giá rao, nên không thể kết luận về giá giao dịch.
-\item Dữ liệu chỉ từ tháng 6/2025 đến tháng 3/2026, và tập test được chia ngẫu nhiên theo địa chỉ. Kết quả chưa cho biết mô hình còn đúng bao nhiêu với các tin đăng sau thời gian này.
-\item Mô hình đất học vẹt rõ, và đoán rất kém ở nhóm 10\% rẻ nhất.
-\item Một số cột vẫn còn giá trị sai, như mặt tiền, số tầng và một phần diện tích. Cùng một hướng có khi được ghi theo hai cách (``Đông Nam'' và ``Đông - Nam'') mà chưa được gộp lại.
-\item Dò siêu tham số chỉ thử 8 cấu hình trên một phần dữ liệu, dùng bộ đặc trưng của bản đầu.
-\item Mô hình bản đầu đã được chấm và phân tích lỗi trên tập test trước khi cải tiến. Cấu hình cuối chỉ được chọn theo tập train và valid, nhưng ý tưởng cải tiến có thể đã chịu ảnh hưởng của phần phân tích đó.
-\end{itemize}
+Về dữ liệu, mô hình học từ giá rao nên không thể kết luận về giá giao dịch. Dữ liệu chỉ kéo dài từ tháng 6/2025 đến tháng 3/2026 và tập test được chia ngẫu nhiên theo địa chỉ, vì vậy kết quả chưa phản ánh độ chính xác của mô hình với các tin đăng sau thời gian này. Một số cột như mặt tiền, số tầng và một phần diện tích vẫn còn giá trị sai. Cùng một hướng nhà có khi được ghi theo hai cách (``Đông Nam'' và ``Đông - Nam'') mà chưa được gộp lại.
+
+Về mô hình, mô hình đất quá khớp rõ rệt và có sai số rất lớn ở nhóm 10\% rẻ nhất. Quá trình tối ưu siêu tham số mới thử 8 cấu hình trên một phần dữ liệu, với bộ đặc trưng của bản đầu.
+
+Về đánh giá, mô hình bản đầu đã được đánh giá và phân tích lỗi trên tập test trước khi cải tiến. Cấu hình cuối chỉ được chọn theo tập train và valid, nhưng ý tưởng cải tiến có thể đã chịu ảnh hưởng của phần phân tích đó.
+
 
 \section*{3. Hướng phát triển}
-\begin{itemize}
-\item Bổ sung thông tin còn thiếu: tọa độ, loại đất, nhà mặt phố hay trong ngõ, tình trạng pháp lý. Một phần có thể lấy từ lời mô tả trong tin, với điều kiện loại bỏ những chỗ có nhắc đến giá.
-\item Chia tập theo thời gian để đo khả năng dự đoán các tin mới.
-\item Giảm học vẹt cho mô hình đất bằng cách dò thêm hệ số phạt, và làm sạch kỹ hơn các cột phụ.
-\item Đối chiếu với giá giao dịch nếu sau này có nguồn dữ liệu công khai.
-\end{itemize}
+Hướng quan trọng nhất là bổ sung những thông tin còn thiếu như tọa độ, loại đất, vị trí mặt phố hay trong ngõ và tình trạng pháp lý. Một phần thông tin này có thể trích từ mô tả của tin, với điều kiện loại bỏ những chỗ có nhắc đến giá. Với mô hình đất, cần mở rộng không gian tìm kiếm của hệ số phạt để giảm quá khớp và làm sạch kỹ hơn các cột phụ.
+
+Ngoài ra, việc chia tập theo thời gian sẽ giúp đo khả năng dự đoán các tin mới. Nếu sau này có nguồn dữ liệu giá giao dịch công khai, kết quả nên được đối chiếu với nguồn đó.
+

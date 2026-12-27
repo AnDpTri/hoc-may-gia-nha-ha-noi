@@ -1,0 +1,202 @@
+% Sinh tự động bằng thi_nghiem/sinh_bang.py, không sửa tay
+\section{Kết quả từng vòng kiểm định chéo}
+Bảng \ref{tab:dkfold} và \ref{tab:dkfoldmd} là MAPE và MdAPE của từng vòng, bổ sung cho Bảng \ref{tab:kfold}. Ở cả hai chỉ số, CatBoost thấp nhất trong mọi vòng. Bảng \ref{tab:dthoigian} ghi thời gian chạy.
+
+\begin{table}[!ht]
+\centering\small
+\caption{MAPE của từng vòng 5-fold (\%)}\label{tab:dkfold}
+\begin{tabular}{|l|l|r|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Mô hình} & \textbf{Vòng 1} & \textbf{Vòng 2} & \textbf{Vòng 3} & \textbf{Vòng 4} & \textbf{Vòng 5}\\ \hline
+Chung cư & Baseline & 15,32 & 15,22 & 15,38 & 15,42 & 15,29\\ \cline{2-7}
+ & Hồi quy tuyến tính & 13,26 & 13,19 & 13,30 & 13,38 & 13,25\\ \cline{2-7}
+ & CatBoost & 11,74 & 11,66 & 11,83 & 11,85 & 11,75\\ \hline
+Nhà & Baseline & 30,45 & 30,14 & 30,48 & 30,44 & 30,18\\ \cline{2-7}
+ & Hồi quy tuyến tính & 30,29 & 30,22 & 30,47 & 30,41 & 30,22\\ \cline{2-7}
+ & CatBoost & 24,88 & 24,83 & 25,12 & 25,00 & 24,91\\ \hline
+Đất & Baseline & 49,64 & 52,97 & 52,38 & 50,23 & 52,37\\ \cline{2-7}
+ & Hồi quy tuyến tính & 43,07 & 44,78 & 44,43 & 43,54 & 45,78\\ \cline{2-7}
+ & CatBoost & 38,26 & 38,19 & 37,57 & 37,96 & 40,06\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{MdAPE của từng vòng 5-fold (\%)}\label{tab:dkfoldmd}
+\begin{tabular}{|l|l|r|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Mô hình} & \textbf{Vòng 1} & \textbf{Vòng 2} & \textbf{Vòng 3} & \textbf{Vòng 4} & \textbf{Vòng 5}\\ \hline
+Chung cư & Baseline & 9,88 & 9,79 & 9,83 & 9,87 & 9,85\\ \cline{2-7}
+ & Hồi quy tuyến tính & 8,40 & 8,38 & 8,45 & 8,36 & 8,35\\ \cline{2-7}
+ & CatBoost & 7,50 & 7,47 & 7,58 & 7,54 & 7,50\\ \hline
+Nhà & Baseline & 19,29 & 19,33 & 19,38 & 19,40 & 19,24\\ \cline{2-7}
+ & Hồi quy tuyến tính & 20,59 & 20,72 & 20,70 & 20,76 & 20,64\\ \cline{2-7}
+ & CatBoost & 16,60 & 16,60 & 16,64 & 16,68 & 16,61\\ \hline
+Đất & Baseline & 22,97 & 22,84 & 22,73 & 22,99 & 22,77\\ \cline{2-7}
+ & Hồi quy tuyến tính & 23,45 & 23,33 & 23,21 & 23,56 & 23,50\\ \cline{2-7}
+ & CatBoost & 20,53 & 20,43 & 20,44 & 20,69 & 20,55\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Thời gian chạy một vòng 5-fold (giây)}\label{tab:dthoigian}
+\begin{tabular}{|l|r|c|}
+\hline
+\textbf{Loại} & \textbf{Trung bình} & \textbf{Ngắn nhất -- dài nhất}\\ \hline
+Chung cư & 68 & 65--70\\ \hline
+Nhà & 177 & 173--180\\ \hline
+Đất & 58 & 57--59\\ \hline
+\end{tabular}
+
+\vspace{3pt}{\small Gồm baseline, hồi quy tuyến tính và CatBoost 2.000 cây trên GPU.}
+\end{table}
+
+\section{Thêm và bớt đặc trưng}
+Bảng \ref{tab:ddactrung} là số liệu đầy đủ của Hình \ref{fig:ablation}. Mọi mô hình ở đây dùng 1.000 cây.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Kết quả thêm và bớt đặc trưng trên tập valid (\%)}\label{tab:ddactrung}
+\begin{tabular}{|l|l|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Bộ đặc trưng} & \textbf{Số cột} & \textbf{MAPE} & \textbf{Thay đổi} & \textbf{MdAPE}\\ \hline
+Chung cư & Bộ đặc trưng bản đầu & 8 & 12,55 & 0 & 8,06\\ \cline{2-6}
+ & Bỏ diện tích & 7 & 18,04 & +5,50 & 11,98\\ \cline{2-6}
+ & Bỏ vị trí & 4 & 32,42 & +19,87 & 22,73\\ \cline{2-6}
+ & Bỏ ngày đăng & 7 & 14,24 & +1,70 & 9,96\\ \cline{2-6}
+ & Bỏ tên dự án & 7 & 18,77 & +6,22 & 12,46\\ \cline{2-6}
+ & Bỏ quận, phường & 6 & 14,47 & +1,92 & 9,31\\ \cline{2-6}
+ & Bỏ số phòng & 6 & 12,55 & +0,00 & 7,99\\ \cline{2-6}
+ & Thêm tên đường & 9 & 12,37 & $-$0,17 & 7,90\\ \cline{2-6}
+ & Thêm mọi đặc trưng bổ sung & 11 & 12,49 & $-$0,06 & 8,12\\ \hline
+Nhà & Bộ đặc trưng bản đầu & 9 & 25,18 & 0 & 16,90\\ \cline{2-6}
+ & Bỏ diện tích & 8 & 40,55 & +15,37 & 25,57\\ \cline{2-6}
+ & Bỏ vị trí & 6 & 41,09 & +15,90 & 26,83\\ \cline{2-6}
+ & Bỏ ngày đăng & 8 & 25,41 & +0,22 & 17,08\\ \cline{2-6}
+ & Bỏ phường & 8 & 27,33 & +2,15 & 18,47\\ \cline{2-6}
+ & Bỏ số phòng & 7 & 26,67 & +1,49 & 17,87\\ \cline{2-6}
+ & Bỏ số tầng & 8 & 25,89 & +0,70 & 17,39\\ \cline{2-6}
+ & Bỏ mặt tiền & 8 & 25,55 & +0,37 & 17,04\\ \cline{2-6}
+ & Thêm tên đường & 10 & 24,21 & $-$0,97 & 16,12\\ \cline{2-6}
+ & Thêm mọi đặc trưng bổ sung & 11 & 23,93 & $-$1,25 & 15,83\\ \hline
+Đất & Bộ đặc trưng bản đầu & 6 & 38,36 & 0 & 21,06\\ \cline{2-6}
+ & Bỏ diện tích & 5 & 57,09 & +18,73 & 32,10\\ \cline{2-6}
+ & Bỏ vị trí & 3 & 101,24 & +62,88 & 48,44\\ \cline{2-6}
+ & Bỏ ngày đăng & 5 & 38,99 & +0,63 & 21,25\\ \cline{2-6}
+ & Bỏ phường & 5 & 46,30 & +7,95 & 26,92\\ \cline{2-6}
+ & Bỏ mặt tiền & 5 & 39,10 & +0,74 & 21,28\\ \cline{2-6}
+ & Thêm tên đường & 7 & 37,08 & $-$1,28 & 20,07\\ \cline{2-6}
+ & Thêm mọi đặc trưng bổ sung & 9 & 35,77 & $-$2,59 & 19,31\\ \hline
+\end{tabular}
+\end{table}
+
+\section{Tối ưu siêu tham số}
+Bảng \ref{tab:dthamso} tách Bảng \ref{tab:thamso} theo từng vòng.
+
+\begin{table}[!ht]
+\centering\small
+\caption{MAPE từng vòng 3-fold của 8 cấu hình CatBoost (\%)}\label{tab:dthamso}
+\begin{tabular}{|l|c|c|c|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Độ sâu} & \textbf{Tốc độ học} & \textbf{Phạt L2} & \textbf{Vòng 1} & \textbf{Vòng 2} & \textbf{Vòng 3} & \textbf{Trung bình}\\ \hline
+Chung cư & 8 & 0,1 & 3 & 13,05 & 13,07 & 13,09 & 13,07\\ \cline{2-8}
+ & 8 & 0,2 & 1 & 12,65 & 12,68 & 12,66 & 12,67\\ \cline{2-8}
+ & 8 & 0,2 & 10 & 12,86 & 12,88 & 12,84 & 12,86\\ \cline{2-8}
+ & 6 & 0,1 & 10 & 14,14 & 14,08 & 14,12 & 14,12\\ \cline{2-8}
+ & 6 & 0,2 & 3 & 13,35 & 13,32 & 13,36 & 13,35\\ \cline{2-8}
+ & 10 & 0,1 & 3 & 12,62 & 12,56 & 12,60 & 12,59\\ \cline{2-8}
+ & 10 & 0,1 & 1 & 12,51 & 12,52 & 12,50 & \textbf{12,51}\\ \cline{2-8}
+ & 10 & 0,05 & 3 & 13,10 & 13,00 & 13,11 & 13,07\\ \hline
+Nhà & 8 & 0,1 & 3 & 26,55 & 26,67 & 26,51 & \textbf{26,58}\\ \cline{2-8}
+ & 8 & 0,2 & 1 & 26,84 & 26,99 & 26,85 & 26,89\\ \cline{2-8}
+ & 8 & 0,2 & 10 & 26,62 & 26,90 & 26,73 & 26,75\\ \cline{2-8}
+ & 6 & 0,1 & 10 & 26,91 & 26,94 & 26,85 & 26,90\\ \cline{2-8}
+ & 6 & 0,2 & 3 & 26,72 & 26,85 & 26,68 & 26,75\\ \cline{2-8}
+ & 10 & 0,1 & 3 & 26,61 & 26,71 & 26,62 & 26,64\\ \cline{2-8}
+ & 10 & 0,1 & 1 & 26,64 & 26,74 & 26,63 & 26,67\\ \cline{2-8}
+ & 10 & 0,05 & 3 & 26,55 & 26,60 & 26,60 & 26,58\\ \hline
+Đất & 8 & 0,1 & 3 & 40,06 & 39,82 & 41,29 & 40,39\\ \cline{2-8}
+ & 8 & 0,2 & 1 & 40,02 & 39,84 & 41,11 & 40,32\\ \cline{2-8}
+ & 8 & 0,2 & 10 & 40,00 & 39,65 & 41,16 & 40,27\\ \cline{2-8}
+ & 6 & 0,1 & 10 & 40,95 & 40,67 & 42,38 & 41,34\\ \cline{2-8}
+ & 6 & 0,2 & 3 & 40,42 & 39,96 & 41,90 & 40,76\\ \cline{2-8}
+ & 10 & 0,1 & 3 & 39,88 & 39,34 & 40,92 & 40,05\\ \cline{2-8}
+ & 10 & 0,1 & 1 & 39,77 & 39,29 & 40,69 & \textbf{39,92}\\ \cline{2-8}
+ & 10 & 0,05 & 3 & 40,03 & 39,73 & 41,21 & 40,32\\ \hline
+\end{tabular}
+
+\vspace{3pt}{\small Chữ đậm là cấu hình có MAPE trung bình thấp nhất của mỗi loại.}
+\end{table}
+
+\section{Đường cong học và mốc lọc giá}
+Bảng \ref{tab:dhocdan} là số liệu của Hình \ref{fig:hocdan}. Bảng \ref{tab:dmocgia} ghi các mốc giá ứng với độ rộng 2, 3 và 4 bước.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Số liệu của đường cong học (\%)}\label{tab:dhocdan}
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Tỷ lệ} & \textbf{Số tin} & \textbf{MAPE train} & \textbf{MAPE valid} & \textbf{MdAPE train} & \textbf{MdAPE valid}\\ \hline
+Chung cư & 5\% & 11.460 & 15,96 & 17,97 & 11,27 & 12,48\\ \cline{2-7}
+ & 10\% & 22.920 & 15,40 & 16,74 & 10,86 & 11,48\\ \cline{2-7}
+ & 25\% & 57.300 & 11,98 & 13,59 & 8,10 & 8,84\\ \cline{2-7}
+ & 50\% & 114.600 & 11,85 & 12,95 & 7,93 & 8,30\\ \cline{2-7}
+ & 100\% & 229.200 & 11,85 & 12,47 & 7,80 & 7,96\\ \hline
+Nhà & 5\% & 39.857 & 26,86 & 27,41 & 17,96 & 18,36\\ \cline{2-7}
+ & 10\% & 79.713 & 23,98 & 26,26 & 16,44 & 17,54\\ \cline{2-7}
+ & 25\% & 199.283 & 24,64 & 25,68 & 16,65 & 17,20\\ \cline{2-7}
+ & 50\% & 398.566 & 24,81 & 25,39 & 16,77 & 17,11\\ \cline{2-7}
+ & 100\% & 797.131 & 24,80 & 25,13 & 16,61 & 16,83\\ \hline
+Đất & 5\% & 8.782 & 37,92 & 44,89 & 23,22 & 25,28\\ \cline{2-7}
+ & 10\% & 17.565 & 36,92 & 42,29 & 22,48 & 23,76\\ \cline{2-7}
+ & 25\% & 43.912 & 38,10 & 41,05 & 22,40 & 22,87\\ \cline{2-7}
+ & 50\% & 87.825 & 34,34 & 39,10 & 20,62 & 21,59\\ \cline{2-7}
+ & 100\% & 175.650 & 35,41 & 38,29 & 20,36 & 21,14\\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Các mốc lọc giá đã thử và kết quả trên tập valid}\label{tab:dmocgia}
+\begin{tabular}{|l|c|r|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Số bước} & \textbf{Mốc dưới} & \textbf{Mốc trên} & \textbf{Tin train} & \textbf{MAPE (\%)} & \textbf{MdAPE (\%)}\\ \hline
+Chung cư & 2 & 21,5 & 263 & 226.467 & 11,98 & 7,83\\ \cline{2-7}
+ & 3 & 13,0 & 434 & 229.200 & 12,14 & 7,97\\ \cline{2-7}
+ & 4 & 7,9 & 717 & 229.961 & 12,26 & 8,07\\ \hline
+Nhà & 2 & 20,8 & 1.375 & 793.852 & 24,49 & 16,73\\ \cline{2-7}
+ & 3 & 9,0 & 3.180 & 797.131 & 24,56 & 16,83\\ \cline{2-7}
+ & 4 & 3,9 & 7.356 & 798.570 & 24,56 & 16,88\\ \hline
+Đất & 2 & 3,6 & 1.324 & 173.400 & 32,87 & 20,53\\ \cline{2-7}
+ & 3 & 1,1 & 4.324 & 175.650 & 32,74 & 20,76\\ \cline{2-7}
+ & 4 & 0,3 & 14.124 & 176.106 & 32,88 & 20,90\\ \hline
+\end{tabular}
+
+\vspace{3pt}{\small Mốc tính bằng triệu đồng mỗi m².}
+\end{table}
+
+\section{Mô hình cuối}
+Bảng \ref{tab:ddiemcuoi} gồm cả bốn chỉ số của mô hình cuối trên từng tập.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Bốn chỉ số của mô hình cuối trên từng tập}\label{tab:ddiemcuoi}
+\begin{tabular}{|l|l|r|r|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Tập} & \textbf{Số tin} & \textbf{MAPE (\%)} & \textbf{MdAPE (\%)} & \textbf{MAE (tỷ)} & \textbf{RMSE (tỷ)}\\ \hline
+Chung cư & train (mẫu) & 65.491 & 8,50 & 5,55 & 0,67 & 3,43\\ \cline{2-7}
+ & valid & 32.745 & 10,81 & 6,61 & 0,85 & 2,99\\ \cline{2-7}
+ & test & 65.491 & 10,70 & 6,65 & 0,99 & 28,96\\ \cline{2-7}
+ & test, mẫu chưa gặp & 19.498 & 13,11 & 8,20 & 1,76 & 53,00\\ \hline
+Nhà & train (mẫu) & 225.899 & 20,82 & 13,86 & 4,08 & 20,87\\ \cline{2-7}
+ & valid & 112.735 & 22,43 & 14,71 & 4,61 & 20,87\\ \cline{2-7}
+ & test & 225.899 & 22,55 & 14,55 & 4,69 & 35,25\\ \cline{2-7}
+ & test, mẫu chưa gặp & 182.463 & 22,99 & 14,80 & 4,80 & 38,42\\ \hline
+Đất & train (mẫu) & 50.184 & 23,65 & 13,73 & 13,51 & 1.993,97\\ \cline{2-7}
+ & valid & 25.068 & 34,09 & 17,59 & 8,42 & 259,37\\ \cline{2-7}
+ & test & 50.184 & 35,52 & 17,71 & 11,31 & 1.025,48\\ \cline{2-7}
+ & test, mẫu chưa gặp & 30.185 & 40,92 & 19,47 & 16,11 & 1.322,11\\ \hline
+\end{tabular}
+\end{table}
+

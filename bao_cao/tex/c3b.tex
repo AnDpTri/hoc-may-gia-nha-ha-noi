@@ -1,3 +1,4 @@
+\chapter[Kết quả thực nghiệm]{KẾT QUẢ THỰC NGHIỆM}
 \section{Môi trường thực nghiệm}
 Các thí nghiệm chạy trên một máy tính xách tay: CPU Intel Core i5-11400H, bộ nhớ 16 GB, GPU NVIDIA RTX 3050 4 GB. Phần mềm gồm Python 3.12, pandas 3.1.2, scikit-learn 1.10.0 và CatBoost 1.2.10; CatBoost học bằng GPU. Số ngẫu nhiên được cố định để có thể chạy lại.
 
@@ -18,7 +19,7 @@ Nhà & 30,19 & 93.360 & \textbf{24,15} & 19,12 & 20,69 & \textbf{15,87}\\ \hline
 \end{tabular}
 \end{table}
 
-CatBoost tốt nhất ở cả ba loại. MAPE 93.360\% của hồi quy tuyến tính ở nhà là do đúng một tin: một căn 2 tầng ở Hóc Môn bị ghi 255 tầng. Mô hình nhân thẳng con số này với trọng số nên ra giá khổng lồ. Bỏ tin đó, MAPE còn 30,42\%. CatBoost không bị ảnh hưởng vì cây chỉ hỏi số tầng có vượt ngưỡng hay không. Trong các thí nghiệm sau, giá trị số đưa vào hồi quy tuyến tính được ép vào khoảng từ 0,1\% đến 99,9\% của tập huấn luyện để so sánh công bằng hơn.
+CatBoost tốt nhất ở cả ba loại. MAPE 93.360\% của hồi quy tuyến tính ở nhà là do đúng một tin: một căn 2 tầng ở Hóc Môn bị ghi 255 tầng. Mô hình nhân trực tiếp giá trị này với trọng số nên cho ra dự đoán quá lớn. Bỏ tin đó, MAPE còn 30,42\%. CatBoost không bị ảnh hưởng vì cây chỉ so sánh số tầng với một ngưỡng. Trong các thí nghiệm sau, giá trị số đưa vào hồi quy tuyến tính được giới hạn trong khoảng từ 0,1\% đến 99,9\% của tập huấn luyện để so sánh công bằng hơn.
 
 \subsection{Hạn chế và giải pháp}
 Bảng \ref{tab:hanche} liệt kê các hạn chế có bằng chứng của bản đầu và hướng xử lý tương ứng.
@@ -29,16 +30,16 @@ Bảng \ref{tab:hanche} liệt kê các hạn chế có bằng chứng của b�
 \begin{tabular}{|p{186pt}|p{222pt}|}
 \hline
 \textbf{Hạn chế và bằng chứng} & \textbf{Giải pháp}\\ \hline
-Thiếu thông tin vị trí chi tiết. Thành phố, quận và phường chiếm 34\% mức ảnh hưởng trong mô hình nhà và 46\% trong mô hình đất, nhưng mô hình chưa biết căn nhà nằm trên đường nào & Thêm tên đường, độ rộng đường trước nhà và hướng nhà. CatBoost xử lý được cột chữ có nhiều giá trị\\ \hline
-Siêu tham số chưa được dò. Cả ba lần học đều chạm hoặc gần chạm mức 6.000 cây (5.985, 6.000 và 5.994) mà sai số trên tập valid vẫn còn giảm & Tìm ngẫu nhiên độ sâu, tốc độ học và hệ số phạt L2 bằng kiểm định chéo. Tốc độ học lớn hơn cần ít cây hơn\\ \hline
-Có dấu hiệu học vẹt ở đất: MAPE 29,6\% trên tập train và 36,5\% trên tập valid. Hai loại còn lại chênh ít hơn (9,6 và 11,2\% ở chung cư; 22,5 và 24,0\% ở nhà) & Dò độ sâu và hệ số phạt; vẽ đường cong học để biết thêm dữ liệu có ích không\\ \hline
-Mới chấm trên một lần chia tập, chưa biết kết quả có ổn định không & Kiểm định chéo 5-fold\\ \hline
+Thiếu thông tin vị trí chi tiết. Thành phố, quận và phường chiếm 34\% mức ảnh hưởng trong mô hình nhà và 46\% trong mô hình đất, nhưng mô hình chưa sử dụng thông tin tên đường & Thêm tên đường, độ rộng đường trước nhà và hướng nhà. CatBoost xử lý được đặc trưng phân loại có nhiều giá trị\\ \hline
+Siêu tham số chưa được tối ưu. Cả ba mô hình đều đạt hoặc gần đạt mức 6.000 cây (5.985, 6.000 và 5.994) mà sai số trên tập valid vẫn còn giảm & Tìm ngẫu nhiên độ sâu, tốc độ học và hệ số phạt L2 bằng kiểm định chéo. Tốc độ học lớn hơn cần ít cây hơn\\ \hline
+Có dấu hiệu quá khớp ở đất: MAPE 29,6\% trên tập train và 36,5\% trên tập valid. Hai loại còn lại chênh ít hơn (9,6 và 11,2\% ở chung cư; 22,5 và 24,0\% ở nhà) & Tối ưu độ sâu và hệ số phạt; vẽ đường cong học để đánh giá tác dụng của việc thêm dữ liệu\\ \hline
+Mới đánh giá trên một lần chia tập, chưa xác định được độ ổn định của kết quả & Kiểm định chéo 5-fold\\ \hline
 Mốc lọc giá có thể ảnh hưởng đến kết quả & Thử mốc chặt hơn và lỏng hơn\\ \hline
 \end{tabular}
 \end{table}
 
 \section{Kiểm định chéo 5-fold}\label{sec:kfold}
-Tập train và valid được gộp lại rồi chia thành 5 phần, mỗi phần vẫn giữ tỷ lệ các địa chỉ như cách chia ở mục \ref{sec:chiatap}. Ba mô hình học và chấm trên cùng các phần giống nhau. Tập test không tham gia. CatBoost ở bước này dùng cố định 2.000 cây để giảm thời gian chạy, nên sai số cao hơn một chút so với Bảng \ref{tab:bandau}.
+Tập train và valid được gộp lại rồi chia thành 5 phần, mỗi phần vẫn giữ tỷ lệ các địa chỉ như cách chia ở mục \ref{sec:chiatap}. Ba mô hình học và đánh giá trên cùng các phần giống nhau. Kết quả từng vòng nằm ở Phụ lục D. Tập test không tham gia. CatBoost ở bước này dùng cố định 2.000 cây để giảm thời gian chạy, nên sai số cao hơn một chút so với Bảng \ref{tab:bandau}.
 
 \begin{table}[h]
 \centering
@@ -64,15 +65,14 @@ Nhà & Baseline & 30,34 ± 0,16 & 19,33 ± 0,06 & 5,81 ± 0,07\\ \cline{2-5}
 \caption{MAPE trung bình qua 5-fold. Vạch đen là độ lệch chuẩn}\label{fig:kfoldkq}
 \end{figure}
 
-Bảng \ref{tab:kfold} cho thấy ba điều:
-\begin{itemize}
-\item CatBoost có MAPE thấp nhất ở cả 5 vòng của cả ba loại. Khoảng cách với baseline là 3,6 điểm phần trăm ở chung cư, 5,4 ở nhà và 13,1 ở đất, đều lớn hơn nhiều so với độ lệch chuẩn. Kết quả không phải do một lần chia may mắn.
-\item Ở nhà, hồi quy tuyến tính không hơn baseline. Baseline của nhà tính giá theo từng đoạn đường, còn hồi quy tuyến tính bản này chưa có tên đường.
-\item Với đất, MAE dao động rất mạnh (độ lệch chuẩn 5 đến 11 tỷ đồng), trong khi MdAPE gần như đứng yên. Một số ít lô rất rộng, giá rất cao, rơi vào vòng nào thì MAE vòng đó tăng vọt. Đây là lý do đề tài dùng sai số phần trăm làm chỉ số chính.
-\end{itemize}
+Theo Bảng \ref{tab:kfold} và Hình \ref{fig:kfoldkq}, CatBoost có MAPE thấp nhất ở cả 5 vòng của cả ba loại. Khoảng cách với baseline là 3,6 điểm phần trăm ở chung cư, 5,4 ở nhà và 13,1 ở đất, đều lớn hơn nhiều so với độ lệch chuẩn. Do đó, kết quả không phụ thuộc vào một lần chia dữ liệu cụ thể.
+
+Ở nhà, hồi quy tuyến tính không hơn baseline. Baseline của nhà tính giá theo từng đoạn đường, còn hồi quy tuyến tính ở bước này chưa có tên đường.
+
+Với đất, MAE dao động rất mạnh (độ lệch chuẩn 5 đến 11 tỷ đồng), trong khi MdAPE gần như không đổi. Nguyên nhân là một số ít lô đất rất rộng, giá rất cao làm MAE của vòng chứa chúng tăng mạnh. Vì lý do này, đề tài dùng sai số phần trăm làm chỉ số chính.
 
 \section{Cải tiến đặc trưng}\label{sec:caitien}
-Thí nghiệm này lần lượt bỏ từng nhóm đặc trưng hoặc thêm các cột đã để riêng ở Chương 2, rồi xem MAPE thay đổi thế nào. Mô hình học trên tập train, chấm trên tập valid, luôn dùng 1.000 cây.
+Thí nghiệm này lần lượt bỏ từng nhóm đặc trưng hoặc bổ sung các đặc trưng chưa dùng ở Chương 2, rồi đo mức thay đổi của MAPE. Mô hình học trên tập train, đánh giá trên tập valid, luôn dùng 1.000 cây.
 
 \begin{figure}[h]
 \centering
@@ -80,9 +80,11 @@ Thí nghiệm này lần lượt bỏ từng nhóm đặc trưng hoặc thêm c�
 \caption[MAPE thay đổi khi bỏ hoặc thêm đặc trưng]{MAPE trên tập valid thay đổi khi bỏ (xanh dương) hoặc thêm (xanh lá) đặc trưng}\label{fig:ablation}
 \end{figure}
 
-\textbf{Khi bỏ bớt.} Vị trí quan trọng nhất ở cả ba loại: bỏ vị trí thì MAPE tăng 19,9 điểm ở chung cư, 15,9 ở nhà và 62,9 ở đất. Diện tích đứng thứ hai ở nhà và đất. Ở chung cư, riêng tên dự án đã đáng giá 6,2 điểm, nhiều hơn cả diện tích (5,5 điểm), khớp với nhận xét ở Bảng \ref{tab:duan}. Bỏ số phòng của chung cư thì kết quả không đổi, có lẽ vì số phòng đi liền với diện tích.
+\subsection{Bỏ đặc trưng}
+Vị trí quan trọng nhất ở cả ba loại: bỏ vị trí thì MAPE tăng 19,9 điểm ở chung cư, 15,9 ở nhà và 62,9 ở đất. Diện tích đứng thứ hai ở nhà và đất. Ở chung cư, việc bỏ tên dự án làm MAPE tăng 6,2 điểm, nhiều hơn cả diện tích (5,5 điểm), khớp với nhận xét ở Bảng \ref{tab:duan}. Bỏ số phòng của chung cư thì kết quả không đổi, có lẽ vì số phòng đi liền với diện tích.
 
-\textbf{Khi thêm vào.} Bảng \ref{tab:themcot} so ba bộ đặc trưng. Cùng một cấu hình chạy lại trên GPU có thể lệch nhau tới khoảng 0,1 điểm phần trăm, nên chỉ mức giảm lớn hơn hẳn con số đó mới đáng tin.
+\subsection{Thêm đặc trưng}
+Bảng \ref{tab:themcot} so ba bộ đặc trưng. Cùng một cấu hình chạy lại trên GPU có thể lệch nhau tới khoảng 0,1 điểm phần trăm, nên chỉ những mức giảm lớn hơn rõ rệt giá trị này mới có ý nghĩa.
 
 \begin{table}[h]
 \centering
@@ -92,14 +94,14 @@ Thí nghiệm này lần lượt bỏ từng nhóm đặc trưng hoặc thêm c�
 \textbf{Bộ đặc trưng} & \textbf{Chung cư} & \textbf{Nhà} & \textbf{Đất}\\ \hline
 Như bản đầu & 12,55 & 25,18 & 38,36\\ \hline
 Thêm tên đường & \textbf{12,37} & 24,21 & 37,08\\ \hline
-Thêm mọi cột để dành & 12,49 & \textbf{23,93} & \textbf{35,77}\\ \hline
+Thêm mọi đặc trưng bổ sung & 12,49 & \textbf{23,93} & \textbf{35,77}\\ \hline
 \end{tabular}
 \end{table}
 
-``Mọi cột để dành'' gồm tên đường, hướng nhà và hướng ban công ở chung cư; tên đường và độ rộng đường ở nhà; tên đường, độ rộng đường và hướng ở đất. Nhà và đất giảm rõ, 1,3 và 2,6 điểm. Chung cư chỉ giảm 0,2 điểm, không chắc chắn, vì tên dự án đã nói gần hết về vị trí. Mỗi loại dùng bộ có MAPE thấp nhất: chung cư thêm tên đường, nhà và đất thêm mọi cột.
+``Mọi đặc trưng bổ sung'' gồm tên đường, hướng nhà và hướng ban công ở chung cư; tên đường và độ rộng đường ở nhà; tên đường, độ rộng đường và hướng ở đất. Nhà và đất giảm rõ, 1,3 và 2,6 điểm. Chung cư chỉ giảm 0,2 điểm, chưa đủ để kết luận; nguyên nhân có thể là tên dự án đã phản ánh phần lớn thông tin vị trí. Mỗi loại dùng bộ có MAPE thấp nhất: chung cư thêm tên đường, nhà và đất thêm mọi đặc trưng bổ sung.
 
-\section{Dò siêu tham số}\label{sec:thamso}
-Đề tài thử 8 cấu hình của CatBoost: cấu hình của bản đầu và 7 cấu hình chọn ngẫu nhiên trong 27 tổ hợp của độ sâu (6, 8, 10), tốc độ học (0,05; 0,1; 0,2) và hệ số phạt L2 (1, 3, 10). Mỗi cấu hình được chấm bằng 3-fold trên 100.000 tin lấy ngẫu nhiên từ tập train, với bộ đặc trưng của bản đầu và 1.000 cây.
+\section{Tối ưu siêu tham số}\label{sec:thamso}
+Đề tài thử 8 cấu hình của CatBoost: cấu hình của bản đầu và 7 cấu hình chọn ngẫu nhiên trong 27 tổ hợp của độ sâu (6, 8, 10), tốc độ học (0,05; 0,1; 0,2) và hệ số phạt L2 (1, 3, 10). Mỗi cấu hình được đánh giá bằng 3-fold trên 100.000 tin lấy ngẫu nhiên từ tập train, với bộ đặc trưng của bản đầu và 1.000 cây.
 
 \begin{table}[h]
 \centering
@@ -120,12 +122,12 @@ Thêm mọi cột để dành & 12,49 & \textbf{23,93} & \textbf{35,77}\\ \hline
 \vspace{3pt}{\small Dòng đầu là cấu hình của bản đầu.}
 \end{table}
 
-Chung cư và đất hợp với cây sâu 10 và mức phạt nhỏ: so với cấu hình bản đầu, MAPE giảm trung bình 0,56 và 0,47 điểm, và giảm ở cả ba vòng. Với nhà, cấu hình bản đầu đã thuộc nhóm tốt nhất nên được giữ nguyên. Ở cả ba loại, dò siêu tham số chỉ tạo khác biệt nhỏ; với nhà và đất, thêm đặc trưng có ích hơn nhiều.
+Chung cư và đất hợp với cây sâu 10 và mức phạt nhỏ: so với cấu hình bản đầu, MAPE giảm trung bình 0,56 và 0,47 điểm, và giảm ở cả ba vòng. Với nhà, cấu hình bản đầu đã thuộc nhóm tốt nhất nên được giữ nguyên. Ở cả ba loại, tối ưu siêu tham số chỉ tạo khác biệt nhỏ; với nhà và đất, việc thêm đặc trưng mang lại cải thiện lớn hơn.
 
-Do mọi cấu hình đều dừng ở 1.000 cây, cấu hình có tốc độ học nhỏ bị thiệt vì cần nhiều cây hơn. Đây là một giới hạn của bước dò này.
+Do mọi cấu hình đều dừng ở 1.000 cây, các cấu hình có tốc độ học nhỏ gặp bất lợi vì cần nhiều cây hơn. Đây là một hạn chế của thí nghiệm này.
 
 \section{Đường cong học}\label{sec:hocdan}
-Đường cong học cho biết có cần thêm dữ liệu không. Mô hình được học với 5, 10, 25, 50 rồi 100\% tập train, và luôn chấm trên cùng tập valid (Hình \ref{fig:hocdan}).
+Đường cong học được dùng để đánh giá nhu cầu bổ sung dữ liệu. Mô hình được học với 5, 10, 25, 50 rồi 100\% tập train, và luôn đánh giá trên cùng tập valid (Hình \ref{fig:hocdan}).
 
 \begin{figure}[h]
 \centering
@@ -133,12 +135,12 @@ Do mọi cấu hình đều dừng ở 1.000 cây, cấu hình có tốc độ h
 \caption{MAPE trên tập train và valid khi tăng số tin dùng để học}\label{fig:hocdan}
 \end{figure}
 
-Thêm dữ liệu luôn làm MAPE trên tập valid giảm, nhưng càng về sau càng ít. Lần tăng gấp đôi cuối cùng chỉ giúp giảm 0,5 điểm ở chung cư, 0,3 ở nhà và 0,8 ở đất. Khi dùng toàn bộ dữ liệu, hai đường của chung cư và nhà cách nhau 0,6 và 0,3 điểm, nên với 1.000 cây, học vẹt không phải vấn đề chính của hai loại này. Đất còn cách 2,9 điểm và vẫn đang giảm, nên có thêm tin rao đất thì còn cải thiện được.
+Thêm dữ liệu luôn làm MAPE trên tập valid giảm, nhưng mức giảm nhỏ dần. Lần tăng gấp đôi cuối cùng chỉ giảm 0,5 điểm ở chung cư, 0,3 ở nhà và 0,8 ở đất. Khi dùng toàn bộ dữ liệu, hai đường của chung cư và nhà cách nhau 0,6 và 0,3 điểm, nên với 1.000 cây, quá khớp không phải vấn đề chính của hai loại này. Đất còn cách 2,9 điểm và vẫn đang giảm, nên việc bổ sung tin rao đất có thể tiếp tục cải thiện kết quả.
 
-Với nhà, cả sai số train lẫn valid đều dừng quanh 25\%. Thêm tin cùng loại không giúp nhiều; muốn tốt hơn cần thêm thông tin mới cho mỗi căn.
+Với nhà, cả sai số train lẫn valid đều dừng quanh 25\%. Việc thêm tin cùng loại ít có tác dụng; để cải thiện cần bổ sung đặc trưng mới.
 
 \section{Ảnh hưởng của mốc lọc giá}\label{sec:thumoc}
-Mốc lọc giá ở mục \ref{sec:locgia} dùng độ rộng 3 bước. Để biết lựa chọn này ảnh hưởng thế nào, mô hình được học lại với mốc chặt hơn (2 bước) và lỏng hơn (4 bước). Cả ba được chấm trên cùng một nhóm tin valid, là những tin nằm trong mốc chặt nhất, để so sánh công bằng.
+Mốc lọc giá ở mục \ref{sec:locgia} dùng độ rộng 3 bước. Để đánh giá ảnh hưởng của lựa chọn này, mô hình được huấn luyện lại với mốc chặt hơn (2 bước) và lỏng hơn (4 bước). Cả ba được đánh giá trên cùng một nhóm tin valid, là những tin nằm trong mốc chặt nhất, để so sánh công bằng.
 
 \begin{table}[h]
 \centering
@@ -152,7 +154,7 @@ Mốc lọc giá ở mục \ref{sec:locgia} dùng độ rộng 3 bước. Để 
 \end{tabular}
 \end{table}
 
-Chênh lệch lớn nhất chỉ 0,28 điểm, ở chung cư. Kết luận của đề tài vì vậy không phụ thuộc vào việc chọn mốc nào. Đề tài giữ mốc 3 bước, vì mốc chặt hơn bỏ thêm tin mà gần như không cải thiện kết quả. Các con số trong bảng thấp hơn các bảng khác, vì nhóm tin dùng để chấm ở đây không có những tin giá cực đoan.
+Bảng \ref{tab:thumoc} cho thấy chênh lệch lớn nhất chỉ 0,28 điểm, ở chung cư. Kết luận của đề tài vì vậy không phụ thuộc vào việc chọn mốc nào. Đề tài giữ mốc 3 bước, vì mốc chặt hơn bỏ thêm tin mà gần như không cải thiện kết quả. Các con số trong bảng thấp hơn các bảng khác, vì nhóm tin dùng để đánh giá ở đây không có những tin giá cực đoan.
 
 \section{Mô hình cuối}\label{sec:cuoi}
 \subsection{Cấu hình}
@@ -176,7 +178,7 @@ Nhà & Tên đường, độ rộng đường & 8 & 0,1 & 3 & 6.000\\ \hline
 \caption{Sai số của mô hình cuối trên tập train và valid theo số cây}\label{fig:socay}
 \end{figure}
 
-Hình \ref{fig:socay} cho thấy sai số valid của chung cư và đất đã gần như đi ngang, còn của nhà vẫn giảm chậm khi chạm mức 6.000 cây. Thêm cây có thể giúp mô hình nhà tốt hơn một chút.
+Hình \ref{fig:socay} cho thấy sai số valid của chung cư và đất đã gần như ổn định, còn của nhà vẫn giảm chậm khi đạt mức 6.000 cây. Tăng số cây có thể cải thiện nhẹ mô hình nhà.
 
 \subsection{Kết quả trên tập test}
 \begin{table}[h]
@@ -197,24 +199,33 @@ Nhà & Baseline & 30,19 & 19,12 & 5,95 & 63,86\\ \cline{2-6}
 \end{tabular}
 \end{table}
 
-CatBoost có MAPE, MdAPE và MAE thấp nhất ở cả ba loại. So với baseline, MAPE giảm 4,6 điểm ở chung cư, 7,6 ở nhà và 16,1 ở đất.
+Theo Bảng \ref{tab:cuoi}, CatBoost có MAPE, MdAPE và MAE thấp nhất ở cả ba loại. So với baseline, MAPE giảm 4,6 điểm ở chung cư, 7,6 ở nhà và 16,1 ở đất.
 
-Riêng RMSE của CatBoost không phải lúc nào cũng thấp nhất. RMSE bình phương độ lệch nên bị vài tin khổng lồ quyết định. Ở chung cư, đó là một tin rộng 88.742 m² giá 7.099 tỷ đồng, có vẻ là cả một dự án chứ không phải một căn hộ, còn mô hình đoán 54 tỷ. Bỏ đúng ba tin lệch nhiều nhất của mỗi mô hình thì RMSE của CatBoost còn 2,60 tỷ, thấp hơn baseline (2,98 tỷ). Với đất, một lô 2.700 ha giá 229.500 tỷ gây ra gần như toàn bộ RMSE. Cây quyết định không ngoại suy được ra ngoài vùng dữ liệu đã học, nên mô hình không dùng được cho những trường hợp như vậy.
+Riêng RMSE của CatBoost không phải lúc nào cũng thấp nhất. RMSE bình phương độ lệch nên bị chi phối bởi một số ít tin có giá trị rất lớn. Ở chung cư, đó là một tin rộng 88.742 m² giá 7.099 tỷ đồng, có vẻ là cả một dự án chứ không phải một căn hộ, còn mô hình dự đoán 54 tỷ. Khi loại ba tin có sai số lớn nhất của mỗi mô hình thì RMSE của CatBoost còn 2,60 tỷ, thấp hơn baseline (2,98 tỷ). Với đất, một lô 2.700 ha giá 229.500 tỷ gây ra gần như toàn bộ RMSE. Cây quyết định không ngoại suy được ra ngoài vùng dữ liệu đã học, nên mô hình không dùng được cho những trường hợp như vậy.
 
 \subsection{So sánh trước và sau cải tiến}
-Hai bản được chấm trên cùng những tin test, nên có thể so từng tin một. Trong Bảng \ref{tab:truocsaucaitien}, cột ``Căn chưa gặp'' là MAPE riêng của nhóm này, cột cuối là mức giảm MAPE trung bình kèm khoảng tin cậy 95\%.
+Hai bản được đánh giá trên cùng những tin test, nên có thể so sánh theo từng tin. Trong Bảng \ref{tab:truocsaucaitien}, cột ``Mẫu chưa gặp'' là MAPE riêng của nhóm này, cột cuối là mức giảm MAPE trung bình kèm khoảng tin cậy 95\%.
 
 \begin{table}[h]
 \centering
 \caption{CatBoost trước và sau cải tiến trên tập test (\%)}\label{tab:truocsaucaitien}
-\begin{tabular}{|l|c|c|c|c|}
+\begin{tabular}{|l|r|r|r|r|r|r|c|}
 \hline
-\textbf{Loại} & \textbf{MAPE} & \textbf{MdAPE} & \textbf{Căn chưa gặp} & \textbf{Mức giảm}\\ \hline
-Chung cư & 11,10 → 10,70 & 6,95 → 6,65 & 13,55 → 13,11 & 0,40 ± 0,04\\ \hline
-Nhà & 24,15 → 22,55 & 15,87 → 14,55 & 24,62 → 22,99 & 1,60 ± 0,05\\ \hline
-Đất & 37,99 → 35,52 & 19,45 → 17,71 & 43,36 → 40,92 & 2,47 ± 0,50\\ \hline
+ & \multicolumn{2}{c|}{\textbf{MAPE}} & \multicolumn{2}{c|}{\textbf{MdAPE}} & \multicolumn{2}{c|}{\textbf{Mẫu chưa gặp}} & \\ \cline{2-7}
+\textbf{Loại} & Trước & Sau & Trước & Sau & Trước & Sau & \textbf{Mức giảm MAPE}\\ \hline
+Chung cư & 11,10 & 10,70 & 6,95 & 6,65 & 13,55 & 13,11 & 0,40 ± 0,04\\ \hline
+Nhà & 24,15 & 22,55 & 15,87 & 14,55 & 24,62 & 22,99 & 1,60 ± 0,05\\ \hline
+Đất & 37,99 & 35,52 & 19,45 & 17,71 & 43,36 & 40,92 & 2,47 ± 0,50\\ \hline
 \end{tabular}
 \end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../../hinh/22_cac_buoc.png}
+\caption{Sai số trên tập test từ cách ước lượng giá đến mô hình cuối}\label{fig:cacbuoc}
+\end{figure}
+
+Hình \ref{fig:cacbuoc} đặt hai bản cạnh baseline và hồi quy tuyến tính. Ở nhà, MAPE giảm nhiều nhất khi chuyển từ hồi quy tuyến tính sang CatBoost. Ở chung cư, hai bước chuyển đầu giảm gần bằng nhau. Với đất, chuyển từ baseline sang hồi quy tuyến tính đã giảm nhiều nhất. Mức giảm từ bản đầu đến bản cuối nhỏ hơn.
 
 Cả ba loại đều tốt hơn, và khoảng tin cậy không chứa số 0. Mức cải thiện ở chung cư nhỏ, đúng như dự đoán từ tập valid.
 
@@ -224,7 +235,7 @@ Cả ba loại đều tốt hơn, và khoảng tin cậy không chứa số 0. M
 \caption{MAPE của mô hình cuối trên từng tập (\%)}\label{tab:tongquat}
 \begin{tabular}{|l|r|r|r|r|}
 \hline
-\textbf{Loại} & \textbf{Train} & \textbf{Valid} & \textbf{Test} & \textbf{Test, căn chưa gặp}\\ \hline
+\textbf{Loại} & \textbf{Train} & \textbf{Valid} & \textbf{Test} & \textbf{Test, mẫu chưa gặp}\\ \hline
 Chung cư & 8,50 & 10,81 & 10,70 & 13,11\\ \hline
 Nhà & 20,82 & 22,43 & 22,55 & 22,99\\ \hline
 Đất & 23,65 & 34,09 & 35,52 & 40,92\\ \hline
@@ -233,44 +244,61 @@ Nhà & 20,82 & 22,43 & 22,55 & 22,99\\ \hline
 \vspace{3pt}{\small Cột train tính trên một mẫu ngẫu nhiên có cùng số tin với tập test.}
 \end{table}
 
-Sai số trên tập valid và test gần nhau ở cả ba loại, tức là việc chọn cấu hình theo tập valid không làm kết quả đẹp giả. Mô hình nhà tổng quát hóa tốt nhất. Mô hình đất vẫn học vẹt: sai số trên tập train thấp hơn tập valid 10,4 điểm, khoảng cách này còn rộng hơn bản đầu (6,9 điểm). Dù vậy sai số trên tập valid và test vẫn giảm, nên bản mới vẫn là lựa chọn tốt hơn.
+Theo Bảng \ref{tab:tongquat}, sai số trên tập valid và test gần nhau ở cả ba loại, chứng tỏ việc chọn cấu hình theo tập valid không làm kết quả bị lạc quan quá mức. Mô hình nhà tổng quát hóa tốt nhất. Mô hình đất vẫn quá khớp: sai số trên tập train thấp hơn tập valid 10,4 điểm, khoảng cách này còn rộng hơn bản đầu (6,9 điểm). Dù vậy sai số trên tập valid và test vẫn giảm, nên bản mới vẫn là lựa chọn tốt hơn.
 
 \section{Phân tích lỗi}
+\subsection{Mức độ khó giữa các loại}
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{../../hinh/15_du_doan_va_gia_rao.png}
 \caption[Giá dự đoán so với giá rao trên tập test]{Giá dự đoán so với giá rao trên tập test (thang logarit). Đường đứt là dự đoán đúng hoàn toàn}\label{fig:doanthat}
 \end{figure}
 
-\textbf{Loại nào dễ, loại nào khó.} Bảng \ref{tab:trongkhoang} cho biết tỷ lệ tin được đoán lệch trong một mức cho trước.
+Ở Hình \ref{fig:doanthat}, các điểm của chung cư nằm sát đường chéo nhất, còn của đất phân tán rộng hơn. Bảng \ref{tab:trongkhoang} cho biết tỷ lệ tin được dự đoán lệch trong một mức cho trước.
 
 \begin{table}[h]
 \centering
 \caption{Tỷ lệ tin test có dự đoán lệch trong từng mức (\%)}\label{tab:trongkhoang}
 \begin{tabular}{|l|r|r|r|r|}
 \hline
-\textbf{Loại} & \textbf{Lệch ≤ 10\%} & \textbf{Lệch ≤ 20\%} & \textbf{Lệch ≤ 50\%} & \textbf{Đoán gấp ≥ 3 lần}\\ \hline
+\textbf{Loại} & \textbf{Lệch ≤ 10\%} & \textbf{Lệch ≤ 20\%} & \textbf{Lệch ≤ 50\%} & \textbf{Dự đoán gấp ≥ 3 lần}\\ \hline
 Chung cư & 66,1 & 87,9 & 97,9 & 0,08\\ \hline
 Nhà & 36,6 & 62,7 & 92,0 & 0,57\\ \hline
 Đất & 31,1 & 54,8 & 87,1 & 1,34\\ \hline
 \end{tabular}
 \end{table}
 
-Chung cư dễ đoán nhất vì tên dự án gói được vị trí và chất lượng, các căn trong cùng dự án lại khá giống nhau. Nhà khó hơn vì mỗi căn một khác, mà dữ liệu không cho biết nhà mới hay cũ, nằm mặt phố hay trong ngõ. Đất khó nhất vì có ít thông tin nhất, và không có cột nào cho biết đó là đất ở hay đất nông nghiệp. Lý do ở hai loại sau là suy luận từ những gì dữ liệu còn thiếu, chưa được kiểm chứng bằng thí nghiệm.
+Chung cư dễ dự đoán nhất vì tên dự án phản ánh cả vị trí lẫn chất lượng, và các căn trong cùng dự án khá tương đồng. Nhà khó hơn vì mức độ khác biệt giữa các căn lớn, trong khi dữ liệu không có thông tin về tình trạng nhà hay vị trí mặt phố, trong ngõ. Đất khó nhất vì có ít thông tin nhất, và không có cột nào cho biết đó là đất ở hay đất nông nghiệp. Lý do ở hai loại sau là suy luận từ những gì dữ liệu còn thiếu, chưa được kiểm chứng bằng thí nghiệm.
 
-\textbf{Một số ít tin kéo MAPE lên.} Ở đất, 670 tin (1,34\%) bị đoán cao gấp ba lần giá rao trở lên. Bỏ nhóm này, MAPE giảm từ 35,5\% còn 24,7\%. Vì vậy cần đọc MAPE cùng với MdAPE (17,7\%).
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../../hinh/21_phan_bo_sai_so.png}
+\caption{Phân bố độ lệch của dự đoán trên tập test. Bên phải số 0 là dự đoán cao hơn giá rao}\label{fig:phanbosaiso}
+\end{figure}
 
+Hình \ref{fig:phanbosaiso} cho thấy độ lệch của CatBoost tập trung quanh giá trị 0 nhiều hơn hai mô hình còn lại. So với baseline, tỷ lệ tin lệch không quá 10\% tăng từ 50,6 lên 66,1\% ở chung cư, từ 29,0 lên 36,6\% ở nhà và từ 24,4 lên 31,1\% ở đất. Phần đuôi bên phải của nhà và đất kéo dài, tức là có những tin bị dự đoán cao hơn giá rao rất nhiều.
+
+MAPE chịu ảnh hưởng lớn của một số ít tin. Ở đất, 670 tin (1,34\%) bị dự đoán cao gấp ba lần giá rao trở lên. Bỏ nhóm này, MAPE giảm từ 35,5\% còn 24,7\%. Vì vậy cần xem xét MAPE cùng với MdAPE (17,7\%).
+
+\subsection{Sai số theo mức giá}
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{../../hinh/16_loi_theo_muc_gia.png}
 \caption{Sai số của mô hình cuối theo mức giá, chia thành 10 nhóm bằng nhau}\label{fig:mucgia}
 \end{figure}
 
-\textbf{Căn rẻ nhất và đắt nhất khó đoán.} Hình \ref{fig:mucgia} cho thấy nhóm 10\% rẻ nhất có MAPE cao nhất: 22,8\% ở chung cư, 48,2\% ở nhà và 120,3\% ở đất. Mô hình thường đoán cao hơn ở nhóm rẻ và thấp hơn ở nhóm đắt, tức là kéo giá về mức phổ biến. Một phần của hiện tượng này là đương nhiên: khi chia nhóm theo chính giá rao, nhóm rẻ nhất sẽ gồm nhiều tin rẻ bất thường so với đặc điểm của nó.
+Hình \ref{fig:mucgia} cho thấy nhóm 10\% rẻ nhất có MAPE cao nhất: 22,8\% ở chung cư, 48,2\% ở nhà và 120,3\% ở đất. Mô hình thường dự đoán cao hơn ở nhóm rẻ và thấp hơn ở nhóm đắt, tức là dự đoán có xu hướng lệch về mức giá phổ biến. Một phần của hiện tượng này xuất phát từ cách chia nhóm: khi chia nhóm theo chính giá rao, nhóm rẻ nhất sẽ gồm nhiều tin rẻ bất thường so với đặc điểm của nó.
 
-\textbf{Tin càng thiếu thông tin càng khó đoán.} Với nhà, tin ghi đủ mọi ô có MAPE 14,0\%, thiếu 3 ô là 23,2\% và thiếu 5 ô là 29,6\%. Ở đất, ba con số tương ứng là 20,7\%, 35,6\% và 68,5\%.
+\subsection{Sai số theo mức độ thiếu dữ liệu và theo thành phố}
+Tin thiếu nhiều đặc trưng có sai số cao hơn (Hình \ref{fig:otrong}). Với nhà, tin có đủ mọi đặc trưng có MAPE 14,0\%, tin thiếu 3 đặc trưng là 23,2\% và thiếu 5 đặc trưng là 29,6\%. Ở đất, ba con số tương ứng là 20,7\%, 35,6\% và 68,5\%.
 
-\textbf{Theo thành phố.} Chung cư Hà Nội dễ đoán nhất (8,6\%), rồi đến Đà Nẵng (12,1\%) và TP.HCM (13,1\%). Với nhà, ba thành phố gần nhau, từ 20,9 đến 23,8\%. Đất ở Đà Nẵng có MAPE 24,6\%, thấp hơn hẳn Hà Nội (39,1\%) và TP.HCM (37,5\%).
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../../hinh/23_loi_theo_o_trong.png}
+\caption[MAPE của mô hình cuối theo số đặc trưng bị thiếu]{MAPE của mô hình cuối theo số đặc trưng bị thiếu. Không vẽ nhóm có dưới 200 tin}\label{fig:otrong}
+\end{figure}
+
+Xét theo thành phố, chung cư Hà Nội dễ dự đoán nhất (8,6\%), rồi đến Đà Nẵng (12,1\%) và TP.HCM (13,1\%). Với nhà, ba thành phố gần nhau, từ 20,9 đến 23,8\%. Đất ở Đà Nẵng có MAPE 24,6\%, thấp hơn hẳn Hà Nội (39,1\%) và TP.HCM (37,5\%).
 
 \begin{figure}[h]
 \centering
@@ -278,7 +306,45 @@ Chung cư dễ đoán nhất vì tên dự án gói được vị trí và chấ
 \caption{Mức ảnh hưởng của từng đặc trưng trong mô hình cuối}\label{fig:anhhuong}
 \end{figure}
 
-\textbf{Đặc trưng nào ảnh hưởng nhiều.} Diện tích đứng đầu ở cả ba loại (Hình \ref{fig:anhhuong}). Ở chung cư, tên dự án đứng thứ hai với 24,2\%; ở nhà và đất, quận và phường đứng ngay sau diện tích. Kết quả này khớp với thí nghiệm bỏ đặc trưng ở mục \ref{sec:caitien}. Mức ảnh hưởng chỉ cho biết mô hình dựa vào cột nào, không có nghĩa cột đó là nguyên nhân làm giá tăng hay giảm.
+\subsection{Mức ảnh hưởng của đặc trưng}
+Diện tích đứng đầu ở cả ba loại (Hình \ref{fig:anhhuong}). Ở chung cư, tên dự án đứng thứ hai với 24,2\%; ở nhà và đất, quận và phường đứng ngay sau diện tích. Kết quả này khớp với thí nghiệm bỏ đặc trưng ở mục \ref{sec:caitien}. Mức ảnh hưởng chỉ cho biết mô hình dựa vào cột nào, không có nghĩa cột đó là nguyên nhân làm giá tăng hay giảm.
+
+\section{Thảo luận}\label{sec:thaoluan}
+\subsection{So sánh giữa các mô hình}
+Baseline chỉ dùng diện tích và giá của khu. Hồi quy tuyến tính dùng thêm các đặc điểm khác nhưng cộng chúng lại một cách độc lập. Ưu điểm của CatBoost là biểu diễn được tương tác giữa các đặc trưng, chẳng hạn ảnh hưởng của số tầng đến giá thay đổi theo khu vực. Mô hình này cũng xử lý trực tiếp đặc trưng phân loại và giá trị thiếu, vốn phổ biến trong dữ liệu tin rao.
+
+Tuy vậy, CatBoost không cho kết quả tốt hơn ở mọi tin. Trên tập test, dự đoán của CatBoost gần giá rao hơn baseline ở 63,7\% số tin chung cư, 60,9\% số tin nhà và 60,8\% số tin đất. Ở phần còn lại, baseline gần hơn hoặc tương đương. Ưu thế của mô hình thể hiện ở mức trung bình trên nhiều tin, không bảo đảm cho từng tin riêng lẻ.
+
+\subsection{Hiệu quả của các hướng cải tiến}
+Với nhà và đất, thêm cột làm MAPE trên tập valid giảm 1,3 và 2,6 điểm. Trong khi đó, theo kiểm định chéo 3-fold, tối ưu siêu tham số không cải thiện kết quả ở nhà và chỉ giảm 0,5 điểm ở đất. Đường cong học của nhà phù hợp với nhận định này: hai đường gần như trùng nhau ở mức 25\%, tương ứng với trường hợp ``thiếu thông tin'' ở Hình \ref{fig:lyduongcong}. Để cải thiện thêm cần bổ sung thông tin về căn nhà, như tình trạng xây dựng và vị trí mặt phố hay trong ngõ.
+
+Với chung cư, kết quả ngược lại. Tên dự án đã phản ánh phần lớn thông tin về vị trí và chất lượng, nên thêm tên đường gần như không cải thiện, trong khi tăng độ sâu của cây giảm được 0,6 điểm. Đất còn thiếu cả đặc trưng lẫn số lượng mẫu, nên cả hai hướng cải tiến đều có tác dụng.
+
+\subsection{Ý nghĩa thực tế}\label{sec:thucte}
+Bảng \ref{tab:thucte} quy đổi sai số thành tiền. Với chung cư, độ lệch trung vị giữa giá dự đoán và giá rao là khoảng 0,38 tỷ đồng.
+
+\begin{table}[h]
+\centering
+\caption{Sai số của mô hình cuối trên tập test, tính bằng tiền}\label{tab:thucte}
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Loại} & \textbf{Giá rao trung vị (tỷ)} & \textbf{Độ lệch trung vị (tỷ)} & \textbf{Lệch ≤ 20\% (\% số tin)}\\ \hline
+Chung cư & 5,82 & 0,38 & 87,9\\ \hline
+Nhà & 9,30 & 1,38 & 62,7\\ \hline
+Đất & 7,00 & 1,17 & 54,8\\ \hline
+\end{tabular}
+\end{table}
+
+Với mức sai số này, mô hình phù hợp để cho người mua một mức tham khảo ban đầu, nhất là với chung cư, hoặc gợi ý khoảng giá cho người chuẩn bị đăng tin. Mô hình cũng có thể giúp tìm những tin có giá rao lệch xa dự đoán để kiểm tra lại, vì đó có thể là tin nhập sai giá hoặc có đặc điểm khác thường.
+
+Mô hình không nên dùng để thẩm định giá, vay vốn hay quyết định mua bán, vì dữ liệu huấn luyện là giá rao. Một căn có giá thấp hơn dự đoán cũng chưa chắc là rẻ, bởi giá có thể thấp do những yếu tố dữ liệu không ghi, như giấy tờ hay tình trạng nhà. Với lô đất rất rộng, cả tòa nhà hoặc bất động sản ở ngoài ba thành phố, kết quả dự đoán không đáng tin cậy.
+
+Riêng với nhà và đất, kết quả nên được đọc như một khoảng giá thay vì một giá trị duy nhất. Chương trình minh họa vì vậy luôn hiện kèm khoảng tham khảo và các tin tương tự.
+
+\subsection{Độ tin cậy của kết quả}
+Kết quả có thể coi là ổn định, vì MAPE dao động ít qua 5-fold, sai số trên tập valid và test gần nhau, và việc thay đổi mốc lọc giá không làm kết quả thay đổi đáng kể. Các nguồn rò rỉ ở mục \ref{sec:lyrori} đều đã được xử lý. Tiêu đề và mô tả không được dùng làm đặc trưng, tin trùng được loại trước khi chia tập, các bước tiền xử lý chỉ tính trên tập huấn luyện, và cấu hình được chọn theo tập valid. Riêng mốc lọc giá được tính trên toàn bộ dữ liệu trước khi chia tập. Mốc này chỉ quyết định tin nào được giữ lại, không trở thành đặc trưng của mô hình.
+
+Tuy nhiên, kết quả vẫn có thể lạc quan hơn thực tế. Một căn đăng lại với giá khác có thể nằm ở cả hai tập, nên sai số trên mẫu chưa gặp cao hơn, rõ nhất ở đất (40,9 so với 35,5\%). Tập test cũng cùng khoảng thời gian với tập train, nên chưa phản ánh được độ chính xác của mô hình khi thị trường thay đổi.
 
 \section{Chương trình minh họa}\label{sec:demo}
 Chương trình minh họa được viết bằng Gradio và chạy trên trình duyệt (Hình \ref{fig:demo}). Người dùng chọn loại bất động sản, địa chỉ, nhập các đặc điểm đã biết và nhận về giá rao dự đoán, một khoảng tham khảo, cùng năm tin có diện tích gần nhất trong khu để đối chiếu.
@@ -289,9 +355,9 @@ Chương trình minh họa được viết bằng Gradio và chạy trên trình
 \caption{Dự đoán giá một căn hộ 70 m² trong chương trình minh họa}\label{fig:demo}
 \end{figure}
 
-Để file nhỏ và chạy nhanh, chương trình dùng bản rút gọn, tối đa 1.500 cây và không ghép các cột chữ với nhau. MAPE trên tập valid của bản này là 11,8\% ở chung cư, 23,9\% ở nhà và 35,4\% ở đất, cao hơn mô hình cuối khoảng 1 đến 1,5 điểm. Khoảng tham khảo lấy từ tỷ lệ giữa giá rao và giá dự đoán trên tập valid, sao cho khoảng 80\% số tin nằm bên trong.
+Để giảm dung lượng và thời gian xử lý, chương trình dùng bản rút gọn, tối đa 1.500 cây và không ghép các đặc trưng phân loại với nhau. MAPE trên tập valid của bản này là 11,8\% ở chung cư, 23,9\% ở nhà và 35,4\% ở đất, cao hơn mô hình cuối khoảng 1 đến 1,5 điểm. Khoảng tham khảo lấy từ tỷ lệ giữa giá rao và giá dự đoán trên tập valid, sao cho khoảng 80\% số tin nằm bên trong.
 
-Khi thử chương trình, đề tài phát hiện một điểm đáng chú ý. Nếu để trống phường, mô hình đoán một lô đất 70 m² ở Cầu Giấy chỉ 5,9 tỷ đồng, trong khi các tin tương tự rao từ 17 đến 25 tỷ. Lý do là trong dữ liệu, tin đất bỏ trống phường ở Cầu Giấy thường rẻ hơn (trung vị 167 triệu đồng mỗi m² so với 263 triệu), nên mô hình coi ô trống là dấu hiệu giá thấp. Với người dùng, để trống chỉ có nghĩa là chưa biết. Vì vậy khi địa chỉ chưa đủ, chương trình lấy địa chỉ của các tin thật trong khu, dự đoán cho từng địa chỉ rồi lấy trung vị. Thử trên 400 tin valid mỗi loại, che đi mọi thông tin địa chỉ dưới cấp quận, MdAPE giảm từ 17,8 xuống 15,0\% ở chung cư, từ 19,9 xuống 17,9\% ở nhà và từ 27,6 xuống 24,7\% ở đất.
+Khi thử chương trình, đề tài phát hiện một điểm đáng chú ý. Nếu thiếu thông tin phường, mô hình dự đoán một lô đất 70 m² ở Cầu Giấy chỉ 5,9 tỷ đồng, trong khi các tin tương tự rao từ 17 đến 25 tỷ. Lý do là trong dữ liệu, tin đất không ghi phường ở Cầu Giấy thường rẻ hơn (trung vị 167 triệu đồng mỗi m² so với 263 triệu), nên mô hình coi giá trị thiếu là dấu hiệu của giá thấp. Trong khi đó, người dùng để trống chỉ vì chưa có thông tin. Vì vậy khi địa chỉ chưa đủ, chương trình lấy địa chỉ của các tin có thật trong khu vực, dự đoán cho từng địa chỉ rồi lấy trung vị. Thử trên 400 tin valid mỗi loại, ẩn mọi thông tin địa chỉ dưới cấp quận, MdAPE giảm từ 17,8 xuống 15,0\% ở chung cư, từ 19,9 xuống 17,9\% ở nhà và từ 27,6 xuống 24,7\% ở đất.
 
 \section{Kết luận chương 3}
-Sau khi làm sạch còn 1.714.103 tin. CatBoost có sai số phần trăm thấp nhất ở cả ba loại, ổn định qua 5-fold và tốt hơn bản đầu sau khi thêm đặc trưng vị trí và dò siêu tham số. MAPE trên tập test là 10,7\% với chung cư, 22,6\% với nhà và 35,5\% với đất. Sai số tập trung ở các tin rẻ nhất, đắt nhất và các tin thiếu thông tin. Mô hình đất còn học vẹt và là phần cần cải thiện nhất.
+CatBoost có sai số phần trăm thấp nhất ở cả ba loại, ổn định qua 5-fold và tốt hơn bản đầu sau khi thêm đặc trưng vị trí và tối ưu siêu tham số. MAPE trên tập test là 10,7\% với chung cư, 22,5\% với nhà và 35,5\% với đất. Sai số tập trung ở các tin rẻ nhất, đắt nhất và các tin thiếu thông tin. Mô hình đất còn quá khớp và là phần cần cải thiện nhất. Với mức sai số này, mô hình dùng được làm mức tham khảo ban đầu nhưng không thay thế được việc thẩm định giá.

@@ -1,15 +1,11 @@
 \mucrieng{MỞ ĐẦU}
 \section*{1. Lý do chọn đề tài}
-Khi mua hoặc bán một căn nhà, câu hỏi đầu tiên thường là giá đó có hợp lý không. Cách làm quen thuộc là hỏi giá mỗi mét vuông của khu vực rồi nhân với diện tích. Cách này nhanh nhưng bỏ qua nhiều thứ: căn hộ ở dự án nào, nhà mấy tầng, mặt tiền rộng bao nhiêu.
+Khi mua hoặc bán một căn nhà, câu hỏi đầu tiên thường là giá đó có hợp lý không. Cách ước lượng quen thuộc là lấy giá mỗi mét vuông của khu vực nhân với diện tích. Cách này nhanh nhưng bỏ qua nhiều yếu tố như dự án, số tầng hay chiều rộng mặt tiền.
 
-Các trang rao bán nhà đất hiện có hàng triệu tin, mỗi tin ghi lại đặc điểm của một bất động sản và mức giá người bán đưa ra. Đây là nguồn dữ liệu phù hợp để học máy tìm ra mối liên hệ giữa đặc điểm và giá. Dữ liệu này cũng có nhiều vấn đề điển hình của dữ liệu thực tế, như ô bị bỏ trống, tin đăng lặp lại, giá gõ nhầm, nên phần xử lý dữ liệu quan trọng không kém phần mô hình.
+Các trang rao bán nhà đất hiện có hàng triệu tin, mỗi tin ghi lại đặc điểm của một bất động sản và mức giá người bán đưa ra. Đây là nguồn dữ liệu phù hợp để học máy tìm ra mối liên hệ giữa đặc điểm và giá. Dữ liệu này cũng có nhiều vấn đề điển hình của dữ liệu thực tế, như giá trị thiếu, tin đăng trùng lặp, giá nhập sai, nên phần xử lý dữ liệu quan trọng không kém phần mô hình.
 
 \section*{2. Mục tiêu}
-Đề tài xây dựng mô hình dự đoán giá rao bán của chung cư, nhà và đất từ các đặc điểm ghi trong tin rao, rồi trả lời hai câu hỏi:
-\begin{itemize}
-\item Mô hình học máy dự đoán tốt hơn cách nhẩm giá theo khu vực bao nhiêu?
-\item Trong ba loại bất động sản, loại nào dễ dự đoán, loại nào khó, và vì sao?
-\end{itemize}
+Đề tài xây dựng mô hình dự đoán giá rao bán của chung cư, nhà và đất từ các đặc điểm ghi trong tin rao. Trên cơ sở đó, đề tài xác định mô hình học máy cải thiện được bao nhiêu so với cách ước lượng giá theo khu vực, đồng thời so sánh mức độ khó dự đoán của ba loại bất động sản và tìm nguyên nhân của sự khác biệt.
 
 \section*{3. Đối tượng và phạm vi}
 Đối tượng là tin rao bán chung cư, nhà và đất tại Hà Nội, TP.HCM và Đà Nẵng, đăng từ tháng 6/2025 đến tháng 3/2026, lấy từ bộ dữ liệu công khai của TiniX AI \tl{tinix}. Tên quận, phường được giữ theo địa giới ghi trong dữ liệu.
@@ -17,7 +13,7 @@ Các trang rao bán nhà đất hiện có hàng triệu tin, mỗi tin ghi lạ
 Đề tài dự đoán \emph{giá rao}, không phải giá giao dịch. Khi tìm dữ liệu, đề tài chưa tìm được bộ dữ liệu giá giao dịch từng căn của Việt Nam được công khai để tải về.
 
 \section*{4. Phương pháp thực hiện}
-Đề tài đi theo các bước: khảo sát và làm sạch dữ liệu; chọn đặc trưng riêng cho từng loại; chia dữ liệu thành tập huấn luyện, tập xác thực và tập kiểm tra; so sánh một cách nhẩm giá đơn giản, hồi quy tuyến tính và CatBoost; phân tích lỗi, cải tiến rồi đánh giá lại. Chương trình viết bằng Python.
+Đề tài đi theo các bước: khảo sát và làm sạch dữ liệu; chọn đặc trưng riêng cho từng loại; chia dữ liệu thành tập huấn luyện, tập xác thực và tập kiểm tra; so sánh một cách ước lượng giá đơn giản, hồi quy tuyến tính và CatBoost; phân tích lỗi, cải tiến rồi đánh giá lại. Chương trình viết bằng Python.
 
 \section*{5. Bố cục báo cáo}
-Chương 1 giới thiệu bài toán, các nghiên cứu liên quan và cơ sở lý thuyết. Chương 2 trình bày cách mô hình hóa bài toán và phương pháp. Chương 3 trình bày dữ liệu, kết quả thực nghiệm và phân tích. Cuối cùng là kết luận và hướng phát triển.
+Chương 1 giới thiệu bài toán, các nghiên cứu liên quan và cơ sở lý thuyết. Chương 2 trình bày dữ liệu, cách làm sạch, khảo sát, chọn đặc trưng và phương pháp. Chương 3 trình bày kết quả thực nghiệm, phân tích lỗi và thảo luận. Cuối cùng là kết luận và hướng phát triển.

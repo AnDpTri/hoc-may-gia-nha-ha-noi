@@ -72,7 +72,7 @@ def h12(d):
     for a, t in zip(o, LOAI):
         x = d[d["loai"] == t].set_index("cau_hinh")["MAPE"]
         x = (x.drop("Đủ đặc trưng") - x["Đủ đặc trưng"]).sort_values()
-        a.barh([k.replace("Thêm tất cả cột để dành", "Thêm mọi cột để dành") for k in x.index], x, color=[LA if v < 0 else XANH for v in x], height=0.64)
+        a.barh([k.replace("Thêm tất cả cột để dành", "Thêm mọi đặc trưng bổ sung") for k in x.index], x, color=[LA if v < 0 else XANH for v in x], height=0.64)
         rong = x.max() - min(x.min(), 0)
         for i, v in enumerate(x):
             a.annotate(("+" if v > 0 else "−" if v < 0 else "") + so(abs(v), 2), (max(v, 0), i), va="center", xytext=(5, 0), textcoords="offset points", fontsize=10)
@@ -97,7 +97,7 @@ def h13(d):
         a.minorticks_off()
         a.set_ylim(0, x["MAPE_valid"].max() * 1.12)
         a.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, integer=True))
-        a.set_xlabel("Số tin dùng để học (nghìn, thang logarit)")
+        a.set_xlabel("Số tin huấn luyện (nghìn, thang logarit)")
         ten_o(a, t)
         don(a)
     o[0].set_ylabel("MAPE (%)")
@@ -160,7 +160,7 @@ def h16(du_doan):
     o[0].set_title("Sai số theo mức giá", loc="left", fontweight="bold", fontsize=12)
     o[1].axhline(0, color="#191919", lw=1)
     o[1].set_ylabel("Trung vị độ lệch (%)")
-    o[1].set_title("Đoán cao hơn (+) hay thấp hơn (−) giá rao", loc="left", fontweight="bold", fontsize=12)
+    o[1].set_title("Dự đoán cao hơn (+) hoặc thấp hơn (−) giá rao", loc="left", fontweight="bold", fontsize=12)
     for a in o:
         a.set_xticks(range(1, 11))
         a.set_xlabel("Nhóm giá, từ 10% rẻ nhất (1) đến 10% đắt nhất (10)")

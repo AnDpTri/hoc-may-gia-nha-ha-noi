@@ -44,6 +44,9 @@ và soạn nhật ký này. Tôi đọc kết quả, đặt câu hỏi và quy�
 | 28 | Thêm và bớt đặc trưng, dò siêu tham số, đường cong học, thử mốc lọc giá (**AI tự làm** khi tôi nghỉ) | Tên đường và độ rộng đường giúp nhà, đất; ở chung cư gần như không đổi. Đổi mốc lọc giá hầu như không ảnh hưởng | Chọn cấu hình theo điểm valid và 3-fold, không xem test | `thi_nghiem/chay.py`, `16_ket_qua.ipynb` |
 | 29 | Học model cuối theo cấu hình tốt nhất trên train và valid, chấm trên test (**AI tự làm** khi tôi nghỉ) | MAPE test: chung cư 10,70, nhà 22,55, đất 35,52, đều tốt hơn bản đầu; model đất vẫn học vẹt | Lấy làm kết quả cuối | `thi_nghiem/cuoi.py`, `ket_qua/diem_cuoi.csv` |
 | 30 | Làm demo, vẽ hình kết quả, soạn bản thảo báo cáo (**AI tự làm** khi tôi nghỉ) | – | Tôi phải đọc và sửa lại trước khi nộp | `demo/app.py`, `bao_cao/` |
+| 31 | Thêm sáu biểu đồ (bản đồ nhiệt, biểu đồ hộp, phân bố sai số), phóng to chữ hình cũ, sửa bìa, tách phụ lục khai báo AI (**tôi yêu cầu**, AI vẽ và viết nhận xét) | Giá nhà ở Quận 1 gần gấp bốn Quận 12; tin TP.HCM hay bỏ trống quận nhất | Không huấn luyện lại, kết quả giữ nguyên | `thi_nghiem/ve_them.py`, `hinh/18` đến `23` |
+| 32 | So mục lục với một nhóm khác rồi sửa bố cục (**tôi yêu cầu**, AI viết) | Chương 2 cũ dùng số liệu đã làm sạch trước khi giới thiệu dữ liệu | Chương 1 thêm lý thuyết; dữ liệu chuyển sang Chương 2; thêm mục Thảo luận và Phụ lục D | `bao_cao/`, `thi_nghiem/sinh_bang.py` |
+| 33 | Đổi từ ngữ sang thuật ngữ chuẩn, viết gạch đầu dòng thành đoạn văn (**tôi yêu cầu**, AI viết) | – | Số liệu giữ nguyên | `bao_cao/` |
 
 ---
 
@@ -302,6 +305,19 @@ mà nếu một tin nằm ở phần kiểm tra thì thành lộ đề, điểm 
 Thấy khi đọc 8 tin: có tin cột ghi 2 phòng ngủ mà mô tả ghi 3. Chưa biết phổ biến đến đâu.
 
 ---
+
+### Từ dùng trong báo cáo
+
+| Báo cáo viết | Nghĩa dễ hiểu |
+|---|---|
+| Quá khớp (overfitting) | Học vẹt: đúng trên dữ liệu đã học, sai trên dữ liệu mới |
+| Chưa khớp (underfitting) | Mô hình quá đơn giản, sai cả trên dữ liệu đã học |
+| Giá trị mục tiêu | Đáp án cần đoán, ở đây là giá rao |
+| Giá trị thiếu | Ô bị bỏ trống |
+| Đặc trưng phân loại | Cột chữ, như tên quận, tên dự án |
+| Tối ưu siêu tham số | Dò độ sâu, tốc độ học, mức phạt |
+| Mẫu chưa gặp | Căn mà tập train không có tin nào giống hệt |
+| Loại nhầm | Bỏ oan tin có giá đúng |
 
 ## 5. Câu hỏi có thể bị hỏi
 
