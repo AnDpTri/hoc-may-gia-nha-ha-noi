@@ -1,0 +1,53 @@
+\appendix
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Phụ lục }\protect\setlength{\protect\cftchapnumwidth}{\protect\rongphuluc}}
+\chapter{Hướng dẫn chạy}
+Cần Python 3.12. Mở PowerShell trong thư mục dự án rồi chạy lần lượt:
+
+{\small
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python demo\app.py
+\end{verbatim}}
+
+Sau đó mở \url{http://127.0.0.1:7860} để dùng chương trình minh họa.
+
+Để tạo lại toàn bộ kết quả từ dữ liệu gốc (khoảng 1,7 GB):
+
+{\small
+\begin{verbatim}
+.venv\Scripts\python tai_du_lieu.py
+   (chạy các notebook 03, 08 và 11)
+.venv\Scripts\python thi_nghiem\chay.py kfold dac_trung tham_so
+                                        hoc_dan moc_gia
+.venv\Scripts\python thi_nghiem\cuoi.py
+.venv\Scripts\python thi_nghiem\ve_ket_qua.py
+\end{verbatim}}
+
+Lệnh \texttt{chay.py} được viết trên một dòng. Các notebook từ 01 đến 16 giải thích từng bước; nội dung từng notebook được ghi trong file \texttt{README.md}. Số ngẫu nhiên được cố định (42, riêng bước tách tập valid là 43).
+
+\chapter{Nhật ký thực hiện}
+Bảng dưới tóm tắt nhật ký làm lại đề tài, ngày 27/12/2026. Cột cuối ghi ai là người đưa ra quyết định. Bản đầy đủ nằm trong file \texttt{GHI\_CHU\_THUYET\_TRINH.md}.
+
+{\fontsize{11.5pt}{15pt}\selectfont
+\begin{longtable}{|p{30pt}|p{292pt}|p{75pt}|}
+\hline
+\textbf{Bước} & \textbf{Việc đã làm} & \textbf{Quyết định}\\ \hline
+\endhead
+1--2 & Tìm dữ liệu giá bán thật, chưa tìm được bộ từng căn của Việt Nam; dùng dữ liệu giá rao TiniX và làm lại từ dữ liệu gốc & Sinh viên\\ \hline
+3--4 & Xem bảng gốc; tách theo loại trước khi đếm ô trống & Sinh viên\\ \hline
+5--6 & Chỉ giữ Hà Nội, TP.HCM, Đà Nẵng và ba loại chung cư, nhà, đất & Sinh viên\\ \hline
+7--8 & Tìm giá trị vô lý; bỏ tin không có giá & Sinh viên\\ \hline
+9--10 & Kiểm tra vai trò của tên dự án; chọn cột riêng cho từng loại & Sinh viên\\ \hline
+12--16 & Thử các mốc lọc giá, chuyển sang xét giá mỗi m² & Sinh viên, AI đo số liệu\\ \hline
+17--18 & So năm công thức lọc giá, chọn quy tắc Tukey trên logarit & Sinh viên, AI đề xuất\\ \hline
+19--20 & Tìm hiểu tin trùng; bỏ tin trùng trước rồi mới lọc giá & Sinh viên\\ \hline
+21 & Kiểm tra diện tích, không lọc thêm & Sinh viên\\ \hline
+22, 24 & Chia tập theo địa chỉ, 70/10/20 & Sinh viên\\ \hline
+23, 25 & Chọn CatBoost làm mô hình chính; huấn luyện bản đầu và chấm trên tập test & Sinh viên\\ \hline
+26 & Phân tích lỗi bản đầu; để nguyên các tin ghi giá mỗi m² vào ô giá & Sinh viên\\ \hline
+27 & Kiểm định chéo 5-fold & Sinh viên\\ \hline
+28 & Thêm và bớt nhóm đặc trưng, dò siêu tham số, thử mốc lọc giá, đường cong học & AI tự làm\\ \hline
+29 & Huấn luyện mô hình cuối theo cấu hình tốt nhất trên tập train và valid, chấm trên tập test & AI tự làm\\ \hline
+30 & Làm chương trình minh họa, vẽ hình, soạn bản thảo báo cáo & AI tự làm\\ \hline
+\end{longtable}}

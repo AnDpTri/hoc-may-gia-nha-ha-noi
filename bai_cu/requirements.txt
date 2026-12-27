@@ -1,0 +1,18 @@
+# Thư viện cần để chạy lại toàn bộ notebook (Python 3.11 – 3.13).
+# Phiên bản lõi ghim đúng môi trường đã tạo kết quả trong báo cáo (xem requirements_runtime.txt).
+# scikit-learn PHẢI đúng 1.6.1 để nạp được các mô hình .joblib đã lưu trong models/.
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+pyarrow==23.0.1
+joblib==1.6.0
+matplotlib==3.10.0
+plotly==5.24.1
+# Notebook 01: tải dữ liệu từ Hugging Face
+huggingface_hub
+# Notebook 03: giao diện demo (mã viết cho Gradio 5)
+gradio>=5,<6
+# Chạy notebook
+jupyter
+ipykernel

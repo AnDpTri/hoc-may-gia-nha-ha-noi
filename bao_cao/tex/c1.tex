@@ -1,0 +1,102 @@
+\chapter[Tổng quan về bài toán dự báo giá nhà]{TỔNG QUAN VỀ BÀI TOÁN DỰ BÁO GIÁ NHÀ}
+\section{Giới thiệu bài toán}
+Học có giám sát là cách học từ những cặp dữ liệu đã biết trước đáp án, để sau đó đoán đáp án cho dữ liệu mới \tl{quy}. Khi đáp án là một số thực, bài toán được gọi là hồi quy; ước lượng giá nhà từ diện tích, số phòng ngủ và khoảng cách tới trung tâm là một ví dụ thường gặp \tl{ictu}.
+
+Giá bất động sản khó đoán vì ba lý do. Thứ nhất, giá phụ thuộc mạnh vào vị trí, mà vị trí trong dữ liệu chỉ là tên quận, phường, dự án, tức là chữ chứ không phải số. Thứ hai, các yếu tố tác động lẫn nhau: thêm một phòng ngủ ở dự án cao cấp không làm giá tăng giống như ở khu bình dân. Thứ ba, nhiều yếu tố quan trọng như tầng, hướng nhìn hay nội thất không có cột riêng trong dữ liệu.
+
+\section{Các công trình liên quan}
+Ha và cộng sự \tl{ha} dùng 28.156 tin rao từ một trang bất động sản để dự đoán giá nhà ở Việt Nam. Trong các mô hình được so sánh, CatBoost cho kết quả tốt nhất trên bộ dữ liệu chính, còn các mô hình tuyến tính kém hơn rõ rệt. Riêng ở TP.HCM, rừng ngẫu nhiên có MAPE thấp nhất, 33,32\%.
+
+Tran và cộng sự \tl{tran} so sánh mô hình truyền thống dựa trên hồi quy tuyến tính với các mô hình nâng cao như rừng ngẫu nhiên và gradient boosting trên 78.704 mẫu ở Hà Nội. Nhóm mô hình nâng cao dự đoán chính xác hơn.
+
+Với tin rao trong cùng khoảng thời gian từ tháng 6/2025 đến tháng 3/2026, dự án mã nguồn mở soi-gia-nha \tl{soigia} xây dựng công cụ đánh giá một tin rao ở Hà Nội và TP.HCM có cao hơn mặt bằng không, kèm lịch sử đăng lại của tin.
+
+Các kết quả trên gợi ý nên dùng mô hình dạng cây kết hợp với boosting. Đề tài này khác ở chỗ xét cả đất, thêm Đà Nẵng, và so sánh trực tiếp độ khó giữa ba loại bất động sản với cùng một quy trình. Các con số giữa những nghiên cứu này không so trực tiếp được với nhau, vì dữ liệu và cách chia tập khác nhau.
+
+\section{Cơ sở lý thuyết}
+\subsection{Hồi quy tuyến tính}
+Hồi quy tuyến tính giả định đầu ra là tổng có trọng số của các đặc trưng \tl{ictu}:
+\[ \hat{y} = w_1x_1 + w_2x_2 + \dots + w_dx_d + b = \mathbf{x}^T\mathbf{w} + b \]
+Các trọng số $\mathbf{w}$ được chọn để tổng bình phương sai số trên tập huấn luyện nhỏ nhất. Đề tài thêm một số hạng phạt nhỏ để trọng số không quá lớn khi có hàng nghìn cột (hồi quy Ridge với $\alpha = 1$):
+\[ \min_{\mathbf{w},\,b}\ \sum_{i=1}^{N}\left(y_i - \mathbf{x}_i^T\mathbf{w} - b\right)^2 + \alpha\lVert\mathbf{w}\rVert_2^2 \]
+
+Mô hình này đơn giản, học nhanh, nhưng có hai điểm yếu với dữ liệu của đề tài. Nó cộng ảnh hưởng của từng đặc trưng một cách độc lập, nên không tự biểu diễn được việc các đặc trưng tác động lẫn nhau. Nó cũng nhân thẳng giá trị đầu vào với trọng số, nên một ô gõ nhầm rất lớn có thể làm kết quả sai hoàn toàn.
+
+\subsection{Cây quyết định}
+Cây quyết định đưa ra dự đoán bằng một chuỗi câu hỏi. Mỗi nút trong là một phép thử trên một thuộc tính, mỗi nhánh ứng với một kết quả, và nút lá chứa dự đoán \tl{caygiang}. Hình \ref{fig:cay} là ví dụ phân loại quen thuộc: từ thời tiết, quyết định có chơi thể thao hay không.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.52\linewidth]{../media/mon_cay_quyet_dinh.png}
+\caption{Ví dụ một cây quyết định. Nguồn: slide môn Học máy \tl{caygiang}}\label{fig:cay}
+\end{figure}
+
+Với bài toán hồi quy, câu hỏi có dạng ``diện tích có lớn hơn 60 m² không?'', và mỗi nút lá trả về một con số. Cây chỉ quan tâm giá trị nằm bên nào của ngưỡng, nên ít bị ảnh hưởng bởi những giá trị quá lớn. Đổi lại, một cây đơn lẻ dễ học vẹt nếu quá sâu, hoặc quá thô nếu quá nông.
+
+\subsection{Gradient boosting}
+Boosting ghép nhiều cây nhỏ thành một mô hình mạnh. Các cây được thêm lần lượt, cây sau học phần mà những cây trước còn sai \tl{friedman}. Sau $M$ cây, dự đoán là
+\[ F_M(x) = F_0(x) + \eta\sum_{m=1}^{M} h_m(x) \]
+trong đó $h_m$ là cây thứ $m$ và $\eta$ là tốc độ học. Hình \ref{fig:boosting} minh họa ý tưởng này.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,
+  cay/.style={draw=xanh,line width=0.9pt,rounded corners=3pt,fill=xanh!7,minimum width=2.7cm,minimum height=1.05cm,align=center},
+  sai/.style={draw=cam,line width=0.9pt,rounded corners=3pt,fill=cam!9,minimum width=2.7cm,minimum height=0.95cm,align=center},
+  cuoi/.style={draw=black!70,line width=0.9pt,rounded corners=3pt,fill=black!4,minimum height=0.95cm,align=center}]
+\node[cay] (c1) {Cây 1};
+\node[cay,right=1.5cm of c1] (c2) {Cây 2};
+\node[cay,right=1.5cm of c2] (c3) {Cây 3};
+\node[right=0.5cm of c3] (d) {\dots};
+\node[sai,below=0.75cm of c1] (s1) {Phần còn sai};
+\node[sai,below=0.75cm of c2] (s2) {Phần còn sai};
+\node[sai,below=0.75cm of c3] (s3) {Phần còn sai};
+\foreach \a/\b in {c1/s1,c2/s2,c3/s3} \draw[->,line width=0.8pt] (\a)--(\b);
+\draw[->,line width=0.8pt] (s1.east) -- ++(0.75,0) |- (c2.west);
+\draw[->,line width=0.8pt] (s2.east) -- ++(0.75,0) |- (c3.west);
+\node[cuoi,above=0.85cm of c2,minimum width=8cm] (t) {Dự đoán cuối = cộng kết quả của tất cả các cây};
+\foreach \a in {c1,c2,c3} \draw[->,line width=0.8pt,black!60] (\a.north) -- (\a.north|-t.south);
+\end{tikzpicture}
+\caption{Ý tưởng của gradient boosting: cây sau học phần sai của các cây trước}\label{fig:boosting}
+\end{figure}
+
+Ba siêu tham số quan trọng là số cây, độ sâu của mỗi cây và tốc độ học. Nhiều cây hơn hoặc cây sâu hơn giúp mô hình học kỹ hơn nhưng dễ học vẹt hơn. Tốc độ học nhỏ giúp mỗi cây chỉ sửa một ít, thường cần nhiều cây hơn.
+
+\subsection{CatBoost}
+CatBoost là một thư viện gradient boosting có cách xử lý riêng cho cột chữ \tl{catboost}. Đề tài chọn CatBoost vì hai đặc điểm hợp với dữ liệu tin rao.
+
+\textbf{Cột chữ.} Tên quận, phường, dự án phải được đổi thành số thì cây mới dùng được. Một cách làm là thay mỗi tên bằng một thống kê của giá trị cần đoán trong nhóm đó. Nếu tính thống kê trên cả chính mẫu đang xét thì mô hình vô tình nhìn thấy đáp án. CatBoost tránh điều này bằng cách xáo ngẫu nhiên thứ tự các mẫu, rồi với mỗi mẫu chỉ tính thống kê trên những mẫu đứng trước nó \tl{catboost}. Nhờ vậy có thể đưa thẳng tên dự án vào mô hình mà không phải tạo hàng nghìn cột 0/1.
+
+\textbf{Ô trống.} Với cột số, CatBoost mặc định coi ô trống là giá trị nhỏ hơn mọi giá trị khác, và luôn xét một phép chia tách riêng nhóm bị trống \tl{catdocs}. Vì vậy không cần điền số vào ô trống, và bản thân việc bỏ trống cũng có thể là một tín hiệu để mô hình học.
+
+\section{Đánh giá mô hình}
+\subsection{Các chỉ số}
+Gọi $y_i$ là giá rao, $\hat{y}_i$ là giá dự đoán và $N$ là số tin. Đề tài dùng bốn chỉ số:
+\begin{align*}
+\text{MAPE} &= \frac{100\%}{N}\sum_{i=1}^{N}\frac{|y_i-\hat{y}_i|}{y_i} &
+\text{MdAPE} &= \text{trung vị của } \frac{|y_i-\hat{y}_i|}{y_i}\times 100\%\\
+\text{MAE} &= \frac{1}{N}\sum_{i=1}^{N}|y_i-\hat{y}_i| &
+\text{RMSE} &= \sqrt{\frac{1}{N}\sum_{i=1}^{N}(y_i-\hat{y}_i)^2}
+\end{align*}
+
+MAPE là chỉ số chính, vì nó đo sai số theo phần trăm: lệch 1 tỷ đồng là rất nhiều với căn 2 tỷ nhưng không đáng kể với căn 50 tỷ. MdAPE cho biết tin đứng giữa lệch bao nhiêu và không bị vài tin sai rất nặng kéo lên. Hai chỉ số này bổ sung cho nhau: khi MAPE lớn hơn MdAPE nhiều, sai số tập trung ở một số ít tin. MAE và RMSE tính bằng tỷ đồng, dùng để tham khảo thêm.
+
+\subsection{Học vẹt và kiểm định chéo}
+Một mô hình tốt phải đoán đúng cả dữ liệu mới. Nếu sai số trên tập huấn luyện thấp mà trên dữ liệu mới cao, mô hình đã học vẹt (overfitting) \tl{quy}. Hình \ref{fig:overfit} cho thấy khi mô hình phức tạp dần, sai số trên tập huấn luyện vẫn giảm nhưng sai số trên tập xác thực và kiểm tra bắt đầu tăng trở lại.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.56\linewidth]{../media/mon_overfitting.png}
+\caption{Sai số huấn luyện, xác thực và kiểm tra khi mô hình phức tạp dần. Nguồn: \tl{quy}}\label{fig:overfit}
+\end{figure}
+
+Để biết kết quả có ổn định hay chỉ do chia dữ liệu may mắn, đề tài dùng kiểm định chéo $k$-fold (Hình \ref{fig:kfold}). Dữ liệu huấn luyện được chia thành $k$ phần, lần lượt mỗi phần được giữ lại để chấm còn $k-1$ phần kia để học. Kết quả là trung bình và độ lệch chuẩn của $k$ lần chấm.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.66\linewidth]{../media/mon_kfold.png}
+\caption{Kiểm định chéo $k$-fold. Nguồn: \tl{quy}}\label{fig:kfold}
+\end{figure}
+
+\section{Kết luận chương 1}
+Dự đoán giá bất động sản là bài toán hồi quy trên dữ liệu bảng, có nhiều cột chữ và nhiều ô trống. Các nghiên cứu trước cho thấy mô hình cây kết hợp boosting thường tốt hơn mô hình tuyến tính. CatBoost xử lý được trực tiếp cả cột chữ lẫn ô trống nên được chọn làm mô hình chính, còn hồi quy tuyến tính dùng để đối chiếu.

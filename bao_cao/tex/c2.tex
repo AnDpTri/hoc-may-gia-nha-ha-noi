@@ -1,0 +1,181 @@
+\chapter[Mô hình hóa bài toán và phương pháp]{MÔ HÌNH HÓA BÀI TOÁN VÀ PHƯƠNG PHÁP}
+\section{Phát biểu bài toán}
+Đề tài giải bài toán hồi quy: từ các đặc điểm ghi trong một tin rao bán, dự đoán giá rao của bất động sản đó. Giá là một con số liên tục, không phải một nhãn thuộc vài nhóm có sẵn, nên đây là hồi quy chứ không phải phân loại.
+
+\textbf{Một mẫu} là một tin rao bán. Các tin có mọi thuộc tính giống hệt nhau, kể cả giá, chỉ được tính là một mẫu (mục \ref{sec:tintrung}).
+
+\textbf{Đầu vào} là vectơ đặc trưng $x$ của tin rao. Mỗi loại bất động sản có những thông tin riêng, chẳng hạn đất không có số phòng, nên mỗi loại dùng một bộ đặc trưng riêng như Bảng \ref{tab:dauvao}.
+
+\textbf{Đầu ra} là giá rao $y$ của cả căn hoặc cả lô, tính bằng đồng.
+
+\begin{table}[h]
+\centering
+\caption{Đặc trưng đầu vào của từng loại bất động sản}\label{tab:dauvao}
+\begin{tabular}{|p{200pt}|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{62pt}|}
+\hline
+\textbf{Đặc trưng} & \textbf{Chung cư} & \textbf{Nhà} & \textbf{Đất}\\ \hline
+Diện tích (m²) & x & x & x\\ \hline
+Thành phố, quận, phường & x & x & x\\ \hline
+Ngày đăng tin & x & x & x\\ \hline
+Tên dự án & x & & \\ \hline
+Số phòng ngủ, số phòng vệ sinh & x & x & \\ \hline
+Số tầng & & x & \\ \hline
+Mặt tiền (m) & & x & x\\ \hline
+\textbf{Tổng số đặc trưng} & \textbf{8} & \textbf{9} & \textbf{6}\\ \hline
+\end{tabular}
+\end{table}
+
+Với mỗi loại $k$ trong ba loại chung cư, nhà và đất, cần tìm một hàm $f_k$ sao cho giá dự đoán
+\[ \hat{y} = f_k(x) \]
+lệch ít nhất so với giá rao $y$, tính theo phần trăm. Ba loại được học bằng ba mô hình riêng, sau đó so sánh với nhau để trả lời câu hỏi: loại nào dễ dự đoán, loại nào khó, và vì sao.
+
+Mô hình dự đoán \emph{giá rao}, tức mức giá người bán đưa ra. Dữ liệu không cho biết tin nào đã bán được và bán với giá bao nhiêu, nên kết quả không được hiểu là giá giao dịch hay giá trị thật của bất động sản.
+
+\section{Mục tiêu và tiêu chí thành công}
+Mục tiêu thực tế là giúp người mua và người bán biết một bất động sản có đặc điểm như vậy thường được rao khoảng bao nhiêu. Chuyển sang bài toán học máy, đề tài đặt ra các tiêu chí ở Bảng \ref{tab:muctieu}. Mức tham chiếu là cách nhẩm giá theo khu vực (baseline, mục \ref{sec:baseline}), vì đó là điều một người có thể tự làm mà không cần mô hình.
+
+\begin{table}[h]
+\centering
+\caption{Mục tiêu và tiêu chí đánh giá}\label{tab:muctieu}
+\begin{tabular}{|p{150pt}|p{255pt}|}
+\hline
+\textbf{Mục tiêu} & \textbf{Tiêu chí}\\ \hline
+Dự đoán sát giá rao & MAPE và MdAPE trên tập kiểm tra thấp hơn baseline ở cả ba loại\\ \hline
+Kết quả ổn định & Độ lệch chuẩn của MAPE qua 5-fold nhỏ hơn nhiều so với khoảng cách giữa mô hình và baseline\\ \hline
+Đánh giá trung thực & Tập kiểm tra không dùng để chọn mô hình hay siêu tham số; báo cáo riêng sai số trên những căn mô hình chưa từng gặp\\ \hline
+So sánh được ba loại & Cùng quy trình, cùng chỉ số cho chung cư, nhà và đất\\ \hline
+\end{tabular}
+\end{table}
+
+\section{Lựa chọn đặc trưng}
+Dữ liệu gốc có 19 cột nhưng không phải cột nào cũng dùng được. Có cột gần như bỏ trống, có cột đầy đủ nhưng không giúp gì cho việc đoán giá. Bước lựa chọn đặc trưng \tl{ictu} giữ lại những cột có ích và bỏ phần còn lại. Mỗi cột được xét theo ba câu hỏi:
+\begin{enumerate}
+\item Loại bất động sản này có thông tin đó không?
+\item Có đủ nhiều tin ghi thông tin đó không?
+\item Thông tin đó có liên quan đến giá không?
+\end{enumerate}
+
+Bảng \ref{tab:tyleghi} cho biết tỷ lệ tin có ghi từng cột, tính trên dữ liệu đã làm sạch.
+
+\begin{table}[h]
+\centering
+\caption{Tỷ lệ tin có ghi từng thông tin (\%). Chữ đậm là cột được dùng cho loại đó}\label{tab:tyleghi}
+\begin{tabular}{|p{200pt}|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{62pt}|>{\centering\arraybackslash}p{62pt}|}
+\hline
+\textbf{Cột} & \textbf{Chung cư} & \textbf{Nhà} & \textbf{Đất}\\ \hline
+Diện tích, thành phố, ngày đăng & \textbf{100} & \textbf{100} & \textbf{100}\\ \hline
+Quận & \textbf{92} & \textbf{99} & \textbf{96}\\ \hline
+Phường & \textbf{74} & \textbf{89} & \textbf{87}\\ \hline
+Tên dự án & \textbf{84} & 2 & 5\\ \hline
+Số phòng ngủ & \textbf{92} & \textbf{67} & 0\\ \hline
+Số phòng vệ sinh & \textbf{88} & \textbf{61} & 0\\ \hline
+Số tầng & 0 & \textbf{43} & 0\\ \hline
+Mặt tiền & 0 & \textbf{62} & \textbf{73}\\ \hline
+Tên đường & 51 & 78 & 48\\ \hline
+Độ rộng đường trước nhà & 0 & 22 & 29\\ \hline
+Hướng nhà & 43 & 17 & 35\\ \hline
+Hướng ban công & 42 & 9 & 0\\ \hline
+Chiều sâu & 0 & 1 & 2\\ \hline
+\end{tabular}
+\end{table}
+
+Bảng này cho thấy phải xét riêng từng loại. Số tầng gần như không có ở chung cư và đất, vì hai loại này vốn không có thông tin đó, còn ở nhà thì có 43\% tin ghi. Nếu gộp cả ba loại rồi nhìn tỷ lệ chung, cột này dễ bị bỏ nhầm dù nó có ý nghĩa với nhà.
+
+Tên đường, độ rộng đường trước nhà, hướng nhà và hướng ban công được để riêng, chưa đưa vào mô hình đầu tiên. Các cột này được thử ở phần cải tiến (mục \ref{sec:caitien}). Chiều sâu bị loại vì gần như không tin nào ghi.
+
+\textbf{Vai trò của tên dự án đối với chung cư.} Để kiểm tra cột này có đáng giữ không, đề tài so các căn hộ khá giống nhau: cùng quận Nam Từ Liêm (Hà Nội), cùng 2 phòng ngủ, cùng diện tích từ 65 đến 75 m². Chỉ khác dự án mà giá trung vị thay đổi từ 3,80 đến 8,60 tỷ đồng, chênh hơn hai lần (Bảng \ref{tab:duan}).
+
+\begin{table}[h]
+\centering
+\caption{Giá trung vị của các căn hộ tương tự nhau ở một số dự án}\label{tab:duan}
+\begin{tabular}{|p{200pt}|>{\centering\arraybackslash}p{60pt}|>{\centering\arraybackslash}p{145pt}|}
+\hline
+\textbf{Dự án} & \textbf{Số tin} & \textbf{Giá trung vị (tỷ đồng)}\\ \hline
+Athena Complex Xuân Phương & 63 & 3,80\\ \hline
+Chung cư VOV Mễ Trì & 176 & 5,00\\ \hline
+Mon City & 82 & 6,00\\ \hline
+Mỹ Đình Pearl & 158 & 7,00\\ \hline
+Vinhomes Skylake & 107 & 8,60\\ \hline
+\end{tabular}
+\end{table}
+
+Nếu chỉ dùng trung vị giá mỗi mét vuông của cả thành phố để đoán, tin đứng giữa lệch 22,4\%. Dùng trung vị của quận thì lệch 17,8\%, dùng trung vị của dự án thì chỉ còn 9,0\%. Ba con số này tính trên 250.057 tin thuộc 1.406 dự án có từ 10 tin trở lên, và đo ngay trên dữ liệu đang có, nên chỉ dùng để so sánh ba mức với nhau. Tên dự án có ích vì nó gói nhiều thông tin mà dữ liệu không có cột riêng, như vị trí cụ thể, chủ đầu tư, tuổi công trình và tiện ích.
+
+Với nhà và đất, chỉ 2\% và 5\% số tin có ghi dự án nên cột này không được dùng.
+
+\section{Mô hình}
+\subsection{Baseline}\label{sec:baseline}
+Baseline làm đúng như cách nhẩm giá quen thuộc: lấy diện tích nhân với trung vị giá mỗi mét vuông của khu:
+\[ \hat{y} = S \times \operatorname{median}\left\{\frac{y_i}{S_i} : i \in \text{tập huấn luyện},\ i \text{ cùng khu}\right\} \]
+trong đó $S$ là diện tích. Khu của chung cư là dự án, của nhà là phường và đường, của đất là phường. Nếu tập huấn luyện không có tin nào cùng khu thì dùng quận, rồi đến thành phố. Dùng trung vị thay cho trung bình vì trung vị không bị vài tin có giá quá cao kéo lệch.
+
+Với chung cư, baseline này là một mốc so sánh khó, vì tên dự án đã cho biết khá nhiều về giá (Bảng \ref{tab:duan}).
+
+\subsection{Hồi quy tuyến tính}
+Mô hình tuyến tính cần dữ liệu không có ô trống và toàn số, nên được đặt trong một quy trình xử lý (pipeline) của scikit-learn \tl{sklearn}:
+\begin{itemize}
+\item Ô số bị trống được điền bằng trung vị của tập huấn luyện, kèm một cột đánh dấu chỗ nào vốn trống. Sau đó các cột số được đưa về cùng thang đo.
+\item Cột chữ được đổi thành các cột 0/1, mỗi tên một cột (one-hot).
+\item Thêm cột logarit của diện tích, vì mô hình học trên logarit của giá.
+\end{itemize}
+Trung vị, thang đo và danh sách tên đều chỉ tính từ tập huấn luyện, để thông tin của tập kiểm tra không lọt vào mô hình.
+
+\subsection{CatBoost}
+CatBoost nhận thẳng dữ liệu: ô số trống giữ nguyên, ô chữ trống ghi là ``không rõ''. Không điền số vào ô trống là một lựa chọn có chủ ý. Chẳng hạn cột số tầng của nhà trống 57\%, nếu điền thì hơn nửa cột là số tự nghĩ ra.
+
+Cả hai mô hình học trên logarit của giá. Giá bất động sản lệch rất mạnh: đa số vài tỷ đồng, một số ít hàng trăm tỷ. Nếu học trực tiếp trên giá, vài căn rất đắt sẽ chi phối quá trình học. Lấy logarit khiến mô hình quan tâm giá lệch bao nhiêu lần, nên lệch 10\% ở căn rẻ và căn đắt được coi như nhau. Giá dự đoán được đổi ngược lại thành đồng trước khi chấm.
+
+\section{Chia tập dữ liệu}\label{sec:chiatap}
+Mỗi loại bất động sản được chia thành ba tập: tập huấn luyện (train, 70\%) để mô hình học, tập xác thực (valid, 10\%) để chọn đặc trưng và quyết định lúc dừng, tập kiểm tra (test, 20\%) chỉ để đánh giá. Việc chia được làm \emph{theo từng địa chỉ}: trong mỗi dự án (chung cư), mỗi đoạn đường của phường (nhà) hoặc mỗi phường (đất), chọn ngẫu nhiên 20\% số tin vào tập test, 10\% vào tập valid, còn lại vào tập train. Địa chỉ chỉ có một tin thì tin đó vào tập train.
+
+\begin{table}[h]
+\centering
+\caption{Kích thước các tập dữ liệu và trung vị giá mỗi m² (triệu đồng)}\label{tab:chiatap}
+\begin{tabular}{|l|r|r|r|c|}
+\hline
+\textbf{Loại} & \textbf{Train} & \textbf{Valid} & \textbf{Test} & \textbf{Trung vị giá mỗi m² (train / valid / test)}\\ \hline
+Chung cư & 229.200 & 32.745 & 65.491 & 75,0 / 75,1 / 75,0\\ \hline
+Nhà & 797.131 & 112.735 & 225.899 & 175,0 / 175,6 / 175,9\\ \hline
+Đất & 175.650 & 25.068 & 50.184 & 70,0 / 69,7 / 69,8\\ \hline
+\end{tabular}
+\end{table}
+
+Chia theo địa chỉ bảo đảm mọi địa chỉ xuất hiện trong tập valid và test đều đã có trong tập train, và khu ít tin không bị dồn hết về một phía. Bảng \ref{tab:chiatap} và Hình \ref{fig:chiacc} cho thấy ba tập có phân bố giá gần như giống nhau.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{../../hinh/05_train_valid_test_chung_cu.png}
+\caption{Phân bố giá rao mỗi m² của chung cư trong ba tập dữ liệu}\label{fig:chiacc}
+\end{figure}
+
+Cách chia này có hai giới hạn. Tập test gồm cả tin cũ lẫn tin mới, nên kết quả nói về khả năng đoán giá theo đặc điểm, không phải khả năng dự báo giá trong tương lai. Ngoài ra, một căn được đăng lại với giá khác có thể nằm ở cả tập train và tập test. Vì vậy báo cáo ghi thêm sai số riêng trên những \emph{căn chưa gặp}, là những tin mà tập train không có tin nào giống hệt về mọi thuộc tính ngoài giá.
+
+\section{Quy trình thực hiện}
+Hình \ref{fig:quytrinh} tóm tắt toàn bộ quy trình. Tập test được tách ra ngay từ đầu. Mọi lựa chọn về đặc trưng, siêu tham số và số cây chỉ dựa trên tập train và valid. Mô hình bản đầu cũng được chấm trên tập test một lần để có mốc so sánh trước và sau cải tiến; điểm test đó không được dùng để chọn cấu hình.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,node distance=0.55cm and 0.6cm,
+  b/.style={draw=xanh,line width=0.9pt,rounded corners=3pt,fill=xanh!7,minimum height=1.15cm,text width=2.75cm,align=center},
+  t/.style={draw=cam,line width=0.9pt,rounded corners=3pt,fill=cam!9,minimum height=1.15cm,text width=2.75cm,align=center}]
+\node[b] (a) {Tin rao gốc\\3.500.744 tin};
+\node[b,right=of a] (l) {Lọc 3 thành phố,\\3 loại};
+\node[b,right=of l] (s) {Bỏ tin không giá, tin trùng, giá bất thường};
+\node[b,right=of s] (c) {Chia tập theo địa chỉ};
+\node[b,below=1.0cm of c] (tr) {Train và valid};
+\node[t,below=1.0cm of tr] (te) {Test\\(để riêng)};
+\node[b,left=of tr] (h) {Baseline, hồi quy tuyến tính, CatBoost};
+\node[b,left=of h] (ct) {Phân tích lỗi, thêm đặc trưng, dò siêu tham số};
+\node[b,left=of ct] (kf) {Kiểm định chéo 5-fold};
+\node[t,left=of te] (dg) {Đánh giá mô hình cuối};
+\node[t,left=of dg] (dm) {Chương trình minh họa};
+\foreach \x/\y in {a/l,l/s,s/c,c/tr,tr/h,h/ct,te/dg,dg/dm} \draw[->,line width=0.8pt] (\x)--(\y);
+\draw[<->,line width=0.8pt] (ct)--(kf);
+\draw[->,line width=0.8pt,cam] (c.east) -- ++(0.35,0) |- (te.east);
+\draw[->,line width=0.8pt] (ct.south) -- ++(0,-0.42) -| (dg.north);
+\end{tikzpicture}
+\caption{Quy trình thực hiện. Màu cam là phần có dùng tập test}\label{fig:quytrinh}
+\end{figure}
+
+\section{Kết luận chương 2}
+Bài toán được mô hình hóa thành ba bài toán hồi quy riêng cho chung cư, nhà và đất, mỗi loại một bộ đặc trưng. CatBoost là mô hình chính, được so với một baseline mô phỏng cách nhẩm giá thông thường và với hồi quy tuyến tính. Dữ liệu được chia theo từng địa chỉ, và tập kiểm tra không được dùng để chọn đặc trưng hay siêu tham số.

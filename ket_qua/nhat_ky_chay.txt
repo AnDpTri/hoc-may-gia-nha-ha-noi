@@ -1,0 +1,174 @@
+===== kfold 06:11:53
+06:11:55 {'loai': 'chung_cu', 'vong': 1, 'model': 'Baseline', 'MAPE': np.float64(15.324), 'MdAPE': np.float64(9.882), 'MAE_ty': np.float64(1.164), 'RMSE_ty': np.float64(3.619)}
+06:11:57 {'loai': 'chung_cu', 'vong': 1, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(13.264), 'MdAPE': np.float64(8.4), 'MAE_ty': np.float64(1.046), 'RMSE_ty': np.float64(5.417)}
+06:13:00 {'loai': 'chung_cu', 'vong': 1, 'model': 'CatBoost', 'MAPE': np.float64(11.738), 'MdAPE': np.float64(7.504), 'MAE_ty': np.float64(0.934), 'RMSE_ty': np.float64(5.287), 'giay': 65}
+06:13:00 {'loai': 'chung_cu', 'vong': 2, 'model': 'Baseline', 'MAPE': np.float64(15.219), 'MdAPE': np.float64(9.789), 'MAE_ty': np.float64(1.15), 'RMSE_ty': np.float64(2.919)}
+06:13:02 {'loai': 'chung_cu', 'vong': 2, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(13.191), 'MdAPE': np.float64(8.384), 'MAE_ty': np.float64(1.026), 'RMSE_ty': np.float64(2.822)}
+06:14:09 {'loai': 'chung_cu', 'vong': 2, 'model': 'CatBoost', 'MAPE': np.float64(11.657), 'MdAPE': np.float64(7.467), 'MAE_ty': np.float64(0.916), 'RMSE_ty': np.float64(2.634), 'giay': 70}
+06:14:10 {'loai': 'chung_cu', 'vong': 3, 'model': 'Baseline', 'MAPE': np.float64(15.383), 'MdAPE': np.float64(9.833), 'MAE_ty': np.float64(1.163), 'RMSE_ty': np.float64(5.396)}
+06:14:12 {'loai': 'chung_cu', 'vong': 3, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(13.302), 'MdAPE': np.float64(8.45), 'MAE_ty': np.float64(1.061), 'RMSE_ty': np.float64(7.781)}
+06:15:19 {'loai': 'chung_cu', 'vong': 3, 'model': 'CatBoost', 'MAPE': np.float64(11.83), 'MdAPE': np.float64(7.58), 'MAE_ty': np.float64(0.95), 'RMSE_ty': np.float64(7.758), 'giay': 70}
+06:15:20 {'loai': 'chung_cu', 'vong': 4, 'model': 'Baseline', 'MAPE': np.float64(15.418), 'MdAPE': np.float64(9.867), 'MAE_ty': np.float64(1.164), 'RMSE_ty': np.float64(2.946)}
+06:15:22 {'loai': 'chung_cu', 'vong': 4, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(13.385), 'MdAPE': np.float64(8.361), 'MAE_ty': np.float64(1.041), 'RMSE_ty': np.float64(2.84)}
+06:16:27 {'loai': 'chung_cu', 'vong': 4, 'model': 'CatBoost', 'MAPE': np.float64(11.846), 'MdAPE': np.float64(7.542), 'MAE_ty': np.float64(0.926), 'RMSE_ty': np.float64(2.523), 'giay': 68}
+06:16:28 {'loai': 'chung_cu', 'vong': 5, 'model': 'Baseline', 'MAPE': np.float64(15.289), 'MdAPE': np.float64(9.854), 'MAE_ty': np.float64(1.158), 'RMSE_ty': np.float64(3.956)}
+06:16:30 {'loai': 'chung_cu', 'vong': 5, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(13.253), 'MdAPE': np.float64(8.349), 'MAE_ty': np.float64(1.131), 'RMSE_ty': np.float64(24.117)}
+06:17:36 {'loai': 'chung_cu', 'vong': 5, 'model': 'CatBoost', 'MAPE': np.float64(11.753), 'MdAPE': np.float64(7.498), 'MAE_ty': np.float64(1.024), 'RMSE_ty': np.float64(24.059), 'giay': 68}
+06:17:42 {'loai': 'nha', 'vong': 1, 'model': 'Baseline', 'MAPE': np.float64(30.446), 'MdAPE': np.float64(19.293), 'MAE_ty': np.float64(5.795), 'RMSE_ty': np.float64(29.137)}
+06:17:50 {'loai': 'nha', 'vong': 1, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(30.287), 'MdAPE': np.float64(20.593), 'MAE_ty': np.float64(5.916), 'RMSE_ty': np.float64(28.77)}
+06:20:37 {'loai': 'nha', 'vong': 1, 'model': 'CatBoost', 'MAPE': np.float64(24.877), 'MdAPE': np.float64(16.596), 'MAE_ty': np.float64(5.1), 'RMSE_ty': np.float64(26.26), 'giay': 176}
+06:20:38 {'loai': 'nha', 'vong': 2, 'model': 'Baseline', 'MAPE': np.float64(30.135), 'MdAPE': np.float64(19.332), 'MAE_ty': np.float64(5.907), 'RMSE_ty': np.float64(37.807)}
+06:20:46 {'loai': 'nha', 'vong': 2, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(30.219), 'MdAPE': np.float64(20.722), 'MAE_ty': np.float64(6.07), 'RMSE_ty': np.float64(38.52)}
+06:23:36 {'loai': 'nha', 'vong': 2, 'model': 'CatBoost', 'MAPE': np.float64(24.835), 'MdAPE': np.float64(16.601), 'MAE_ty': np.float64(5.23), 'RMSE_ty': np.float64(34.708), 'giay': 179}
+06:23:37 {'loai': 'nha', 'vong': 3, 'model': 'Baseline', 'MAPE': np.float64(30.479), 'MdAPE': np.float64(19.376), 'MAE_ty': np.float64(5.761), 'RMSE_ty': np.float64(31.066)}
+06:23:46 {'loai': 'nha', 'vong': 3, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(30.471), 'MdAPE': np.float64(20.7), 'MAE_ty': np.float64(5.898), 'RMSE_ty': np.float64(28.109)}
+06:26:36 {'loai': 'nha', 'vong': 3, 'model': 'CatBoost', 'MAPE': np.float64(25.124), 'MdAPE': np.float64(16.639), 'MAE_ty': np.float64(5.068), 'RMSE_ty': np.float64(23.451), 'giay': 180}
+06:26:38 {'loai': 'nha', 'vong': 4, 'model': 'Baseline', 'MAPE': np.float64(30.441), 'MdAPE': np.float64(19.396), 'MAE_ty': np.float64(5.838), 'RMSE_ty': np.float64(39.963)}
+06:26:45 {'loai': 'nha', 'vong': 4, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(30.412), 'MdAPE': np.float64(20.759), 'MAE_ty': np.float64(5.924), 'RMSE_ty': np.float64(33.712)}
+06:29:29 {'loai': 'nha', 'vong': 4, 'model': 'CatBoost', 'MAPE': np.float64(24.995), 'MdAPE': np.float64(16.676), 'MAE_ty': np.float64(5.129), 'RMSE_ty': np.float64(29.887), 'giay': 173}
+06:29:30 {'loai': 'nha', 'vong': 5, 'model': 'Baseline', 'MAPE': np.float64(30.18), 'MdAPE': np.float64(19.242), 'MAE_ty': np.float64(5.727), 'RMSE_ty': np.float64(27.489)}
+06:29:37 {'loai': 'nha', 'vong': 5, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(30.221), 'MdAPE': np.float64(20.64), 'MAE_ty': np.float64(5.939), 'RMSE_ty': np.float64(28.436)}
+06:32:25 {'loai': 'nha', 'vong': 5, 'model': 'CatBoost', 'MAPE': np.float64(24.91), 'MdAPE': np.float64(16.613), 'MAE_ty': np.float64(5.119), 'RMSE_ty': np.float64(24.822), 'giay': 176}
+06:32:27 {'loai': 'dat', 'vong': 1, 'model': 'Baseline', 'MAPE': np.float64(49.641), 'MdAPE': np.float64(22.972), 'MAE_ty': np.float64(12.0), 'RMSE_ty': np.float64(239.307)}
+06:32:28 {'loai': 'dat', 'vong': 1, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(43.069), 'MdAPE': np.float64(23.448), 'MAE_ty': np.float64(10.71), 'RMSE_ty': np.float64(333.617)}
+06:33:25 {'loai': 'dat', 'vong': 1, 'model': 'CatBoost', 'MAPE': np.float64(38.26), 'MdAPE': np.float64(20.527), 'MAE_ty': np.float64(10.019), 'RMSE_ty': np.float64(333.904), 'giay': 58}
+06:33:25 {'loai': 'dat', 'vong': 2, 'model': 'Baseline', 'MAPE': np.float64(52.97), 'MdAPE': np.float64(22.838), 'MAE_ty': np.float64(12.316), 'RMSE_ty': np.float64(316.23)}
+06:33:26 {'loai': 'dat', 'vong': 2, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(44.779), 'MdAPE': np.float64(23.328), 'MAE_ty': np.float64(8.54), 'RMSE_ty': np.float64(73.544)}
+06:34:23 {'loai': 'dat', 'vong': 2, 'model': 'CatBoost', 'MAPE': np.float64(38.19), 'MdAPE': np.float64(20.427), 'MAE_ty': np.float64(7.487), 'RMSE_ty': np.float64(67.052), 'giay': 58}
+06:34:23 {'loai': 'dat', 'vong': 3, 'model': 'Baseline', 'MAPE': np.float64(52.376), 'MdAPE': np.float64(22.727), 'MAE_ty': np.float64(15.828), 'RMSE_ty': np.float64(487.854)}
+06:34:24 {'loai': 'dat', 'vong': 3, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(44.43), 'MdAPE': np.float64(23.209), 'MAE_ty': np.float64(9.665), 'RMSE_ty': np.float64(183.113)}
+06:35:20 {'loai': 'dat', 'vong': 3, 'model': 'CatBoost', 'MAPE': np.float64(37.566), 'MdAPE': np.float64(20.444), 'MAE_ty': np.float64(8.661), 'RMSE_ty': np.float64(184.256), 'giay': 57}
+06:35:20 {'loai': 'dat', 'vong': 4, 'model': 'Baseline', 'MAPE': np.float64(50.227), 'MdAPE': np.float64(22.995), 'MAE_ty': np.float64(15.545), 'RMSE_ty': np.float64(813.062)}
+06:35:22 {'loai': 'dat', 'vong': 4, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(43.54), 'MdAPE': np.float64(23.558), 'MAE_ty': np.float64(20.066), 'RMSE_ty': np.float64(2242.188)}
+06:36:19 {'loai': 'dat', 'vong': 4, 'model': 'CatBoost', 'MAPE': np.float64(37.962), 'MdAPE': np.float64(20.686), 'MAE_ty': np.float64(19.131), 'RMSE_ty': np.float64(2242.136), 'giay': 59}
+06:36:19 {'loai': 'dat', 'vong': 5, 'model': 'Baseline', 'MAPE': np.float64(52.368), 'MdAPE': np.float64(22.768), 'MAE_ty': np.float64(38.79), 'RMSE_ty': np.float64(3855.923)}
+06:36:20 {'loai': 'dat', 'vong': 5, 'model': 'Hồi quy tuyến tính', 'MAPE': np.float64(45.779), 'MdAPE': np.float64(23.502), 'MAE_ty': np.float64(16.91), 'RMSE_ty': np.float64(1234.194)}
+06:37:17 {'loai': 'dat', 'vong': 5, 'model': 'CatBoost', 'MAPE': np.float64(40.058), 'MdAPE': np.float64(20.547), 'MAE_ty': np.float64(16.089), 'RMSE_ty': np.float64(1234.695), 'giay': 58}
+===== dac_trung 06:37:17
+06:37:52 {'loai': 'chung_cu', 'cau_hinh': 'Đủ đặc trưng', 'so_cot': 8, 'MAPE': np.float64(12.546), 'MdAPE': np.float64(8.063), 'MAE_ty': np.float64(0.992), 'RMSE_ty': np.float64(3.092), 'giay': 34}
+06:38:24 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ diện tích', 'so_cot': 7, 'MAPE': np.float64(18.042), 'MdAPE': np.float64(11.975), 'MAE_ty': np.float64(1.519), 'RMSE_ty': np.float64(4.936), 'giay': 33}
+06:38:30 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ vị trí', 'so_cot': 4, 'MAPE': np.float64(32.416), 'MdAPE': np.float64(22.727), 'MAE_ty': np.float64(2.455), 'RMSE_ty': np.float64(6.256), 'giay': 5}
+06:39:02 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ ngày đăng', 'so_cot': 7, 'MAPE': np.float64(14.245), 'MdAPE': np.float64(9.96), 'MAE_ty': np.float64(1.097), 'RMSE_ty': np.float64(3.089), 'giay': 32}
+06:39:33 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ tên dự án', 'so_cot': 7, 'MAPE': np.float64(18.77), 'MdAPE': np.float64(12.461), 'MAE_ty': np.float64(1.507), 'RMSE_ty': np.float64(3.916), 'giay': 32}
+06:39:58 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ quận, phường', 'so_cot': 6, 'MAPE': np.float64(14.468), 'MdAPE': np.float64(9.31), 'MAE_ty': np.float64(1.152), 'RMSE_ty': np.float64(3.524), 'giay': 25}
+06:40:31 {'loai': 'chung_cu', 'cau_hinh': 'Bỏ số phòng', 'so_cot': 6, 'MAPE': np.float64(12.547), 'MdAPE': np.float64(7.987), 'MAE_ty': np.float64(0.983), 'RMSE_ty': np.float64(3.066), 'giay': 33}
+06:41:08 {'loai': 'chung_cu', 'cau_hinh': 'Thêm tên đường', 'so_cot': 9, 'MAPE': np.float64(12.372), 'MdAPE': np.float64(7.896), 'MAE_ty': np.float64(0.978), 'RMSE_ty': np.float64(3.091), 'giay': 37}
+06:41:50 {'loai': 'chung_cu', 'cau_hinh': 'Thêm tất cả cột để dành', 'so_cot': 11, 'MAPE': np.float64(12.485), 'MdAPE': np.float64(8.119), 'MAE_ty': np.float64(0.996), 'RMSE_ty': np.float64(3.14), 'giay': 42}
+06:43:23 {'loai': 'nha', 'cau_hinh': 'Đủ đặc trưng', 'so_cot': 9, 'MAPE': np.float64(25.184), 'MdAPE': np.float64(16.899), 'MAE_ty': np.float64(5.174), 'RMSE_ty': np.float64(23.113), 'giay': 89}
+06:44:55 {'loai': 'nha', 'cau_hinh': 'Bỏ diện tích', 'so_cot': 8, 'MAPE': np.float64(40.551), 'MdAPE': np.float64(25.573), 'MAE_ty': np.float64(7.972), 'RMSE_ty': np.float64(33.531), 'giay': 92}
+06:45:08 {'loai': 'nha', 'cau_hinh': 'Bỏ vị trí', 'so_cot': 6, 'MAPE': np.float64(41.088), 'MdAPE': np.float64(26.832), 'MAE_ty': np.float64(7.733), 'RMSE_ty': np.float64(32.509), 'giay': 12}
+06:46:35 {'loai': 'nha', 'cau_hinh': 'Bỏ ngày đăng', 'so_cot': 8, 'MAPE': np.float64(25.406), 'MdAPE': np.float64(17.083), 'MAE_ty': np.float64(5.193), 'RMSE_ty': np.float64(22.64), 'giay': 87}
+06:47:39 {'loai': 'nha', 'cau_hinh': 'Bỏ phường', 'so_cot': 8, 'MAPE': np.float64(27.331), 'MdAPE': np.float64(18.471), 'MAE_ty': np.float64(5.587), 'RMSE_ty': np.float64(24.401), 'giay': 64}
+06:49:08 {'loai': 'nha', 'cau_hinh': 'Bỏ số phòng', 'so_cot': 7, 'MAPE': np.float64(26.675), 'MdAPE': np.float64(17.866), 'MAE_ty': np.float64(5.303), 'RMSE_ty': np.float64(23.263), 'giay': 88}
+06:50:37 {'loai': 'nha', 'cau_hinh': 'Bỏ số tầng', 'so_cot': 8, 'MAPE': np.float64(25.887), 'MdAPE': np.float64(17.393), 'MAE_ty': np.float64(5.283), 'RMSE_ty': np.float64(23.184), 'giay': 89}
+06:52:06 {'loai': 'nha', 'cau_hinh': 'Bỏ mặt tiền', 'so_cot': 8, 'MAPE': np.float64(25.55), 'MdAPE': np.float64(17.044), 'MAE_ty': np.float64(5.25), 'RMSE_ty': np.float64(24.298), 'giay': 89}
+06:53:50 {'loai': 'nha', 'cau_hinh': 'Thêm tên đường', 'so_cot': 10, 'MAPE': np.float64(24.213), 'MdAPE': np.float64(16.121), 'MAE_ty': np.float64(4.938), 'RMSE_ty': np.float64(21.889), 'giay': 104}
+06:55:35 {'loai': 'nha', 'cau_hinh': 'Thêm tất cả cột để dành', 'so_cot': 11, 'MAPE': np.float64(23.933), 'MdAPE': np.float64(15.829), 'MAE_ty': np.float64(4.91), 'RMSE_ty': np.float64(22.018), 'giay': 105}
+06:56:05 {'loai': 'dat', 'cau_hinh': 'Đủ đặc trưng', 'so_cot': 6, 'MAPE': np.float64(38.358), 'MdAPE': np.float64(21.057), 'MAE_ty': np.float64(8.781), 'RMSE_ty': np.float64(255.711), 'giay': 29}
+06:56:33 {'loai': 'dat', 'cau_hinh': 'Bỏ diện tích', 'so_cot': 5, 'MAPE': np.float64(57.088), 'MdAPE': np.float64(32.099), 'MAE_ty': np.float64(12.066), 'RMSE_ty': np.float64(260.62), 'giay': 29}
+06:56:38 {'loai': 'dat', 'cau_hinh': 'Bỏ vị trí', 'so_cot': 3, 'MAPE': np.float64(101.239), 'MdAPE': np.float64(48.44), 'MAE_ty': np.float64(14.75), 'RMSE_ty': np.float64(261.423), 'giay': 5}
+06:57:07 {'loai': 'dat', 'cau_hinh': 'Bỏ ngày đăng', 'so_cot': 5, 'MAPE': np.float64(38.988), 'MdAPE': np.float64(21.248), 'MAE_ty': np.float64(8.863), 'RMSE_ty': np.float64(256.732), 'giay': 29}
+06:57:31 {'loai': 'dat', 'cau_hinh': 'Bỏ phường', 'so_cot': 5, 'MAPE': np.float64(46.303), 'MdAPE': np.float64(26.925), 'MAE_ty': np.float64(9.894), 'RMSE_ty': np.float64(256.553), 'giay': 23}
+06:57:59 {'loai': 'dat', 'cau_hinh': 'Bỏ mặt tiền', 'so_cot': 5, 'MAPE': np.float64(39.097), 'MdAPE': np.float64(21.281), 'MAE_ty': np.float64(9.04), 'RMSE_ty': np.float64(257.786), 'giay': 29}
+06:58:31 {'loai': 'dat', 'cau_hinh': 'Thêm tên đường', 'so_cot': 7, 'MAPE': np.float64(37.077), 'MdAPE': np.float64(20.067), 'MAE_ty': np.float64(8.686), 'RMSE_ty': np.float64(256.007), 'giay': 31}
+06:59:06 {'loai': 'dat', 'cau_hinh': 'Thêm tất cả cột để dành', 'so_cot': 9, 'MAPE': np.float64(35.77), 'MdAPE': np.float64(19.309), 'MAE_ty': np.float64(8.408), 'RMSE_ty': np.float64(255.758), 'giay': 35}
+===== tham_so 06:59:06
+06:59:30 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(13.05), 'MdAPE': np.float64(8.571), 'MAE_ty': np.float64(1.056), 'RMSE_ty': np.float64(2.914), 'giay': 23}
+06:59:53 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(13.067), 'MdAPE': np.float64(8.638), 'MAE_ty': np.float64(1.04), 'RMSE_ty': np.float64(2.925), 'giay': 23}
+07:00:16 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(13.09), 'MdAPE': np.float64(8.5), 'MAE_ty': np.float64(1.116), 'RMSE_ty': np.float64(11.25), 'giay': 23}
+07:00:32 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(13.347), 'MdAPE': np.float64(8.809), 'MAE_ty': np.float64(1.08), 'RMSE_ty': np.float64(2.955), 'giay': 16}
+07:00:49 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(13.324), 'MdAPE': np.float64(8.825), 'MAE_ty': np.float64(1.064), 'RMSE_ty': np.float64(2.987), 'giay': 17}
+07:01:05 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(13.364), 'MdAPE': np.float64(8.717), 'MAE_ty': np.float64(1.139), 'RMSE_ty': np.float64(11.261), 'giay': 16}
+07:01:41 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(13.097), 'MdAPE': np.float64(8.577), 'MAE_ty': np.float64(1.063), 'RMSE_ty': np.float64(2.988), 'giay': 35}
+07:02:17 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(13.002), 'MdAPE': np.float64(8.479), 'MAE_ty': np.float64(1.043), 'RMSE_ty': np.float64(2.986), 'giay': 36}
+07:02:54 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(13.106), 'MdAPE': np.float64(8.454), 'MAE_ty': np.float64(1.13), 'RMSE_ty': np.float64(11.356), 'giay': 37}
+07:03:31 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(12.618), 'MdAPE': np.float64(8.162), 'MAE_ty': np.float64(1.015), 'RMSE_ty': np.float64(2.887), 'giay': 37}
+07:04:09 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(12.556), 'MdAPE': np.float64(8.064), 'MAE_ty': np.float64(1.001), 'RMSE_ty': np.float64(2.95), 'giay': 38}
+07:04:46 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(12.599), 'MdAPE': np.float64(8.067), 'MAE_ty': np.float64(1.082), 'RMSE_ty': np.float64(11.354), 'giay': 37}
+07:05:24 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(12.513), 'MdAPE': np.float64(8.084), 'MAE_ty': np.float64(1.005), 'RMSE_ty': np.float64(2.856), 'giay': 38}
+07:06:01 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(12.52), 'MdAPE': np.float64(8.03), 'MAE_ty': np.float64(0.994), 'RMSE_ty': np.float64(2.92), 'giay': 38}
+07:06:38 {'loai': 'chung_cu', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(12.503), 'MdAPE': np.float64(7.945), 'MAE_ty': np.float64(1.069), 'RMSE_ty': np.float64(11.329), 'giay': 37}
+07:07:03 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(12.865), 'MdAPE': np.float64(8.446), 'MAE_ty': np.float64(1.034), 'RMSE_ty': np.float64(2.913), 'giay': 24}
+07:07:27 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(12.883), 'MdAPE': np.float64(8.435), 'MAE_ty': np.float64(1.027), 'RMSE_ty': np.float64(2.889), 'giay': 24}
+07:07:51 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(12.844), 'MdAPE': np.float64(8.268), 'MAE_ty': np.float64(1.101), 'RMSE_ty': np.float64(11.322), 'giay': 24}
+07:08:07 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(14.144), 'MdAPE': np.float64(9.438), 'MAE_ty': np.float64(1.154), 'RMSE_ty': np.float64(3.082), 'giay': 17}
+07:08:24 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(14.082), 'MdAPE': np.float64(9.493), 'MAE_ty': np.float64(1.136), 'RMSE_ty': np.float64(3.077), 'giay': 17}
+07:08:41 {'loai': 'chung_cu', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(14.123), 'MdAPE': np.float64(9.391), 'MAE_ty': np.float64(1.211), 'RMSE_ty': np.float64(11.252), 'giay': 17}
+07:09:05 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(12.652), 'MdAPE': np.float64(8.231), 'MAE_ty': np.float64(1.014), 'RMSE_ty': np.float64(2.871), 'giay': 24}
+07:09:29 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(12.684), 'MdAPE': np.float64(8.27), 'MAE_ty': np.float64(1.013), 'RMSE_ty': np.float64(2.921), 'giay': 24}
+07:09:53 {'loai': 'chung_cu', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(12.661), 'MdAPE': np.float64(8.136), 'MAE_ty': np.float64(1.081), 'RMSE_ty': np.float64(11.302), 'giay': 24}
+07:10:21 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(26.547), 'MdAPE': np.float64(17.755), 'MAE_ty': np.float64(5.704), 'RMSE_ty': np.float64(38.61), 'giay': 24}
+07:10:44 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(26.669), 'MdAPE': np.float64(17.741), 'MAE_ty': np.float64(5.512), 'RMSE_ty': np.float64(30.991), 'giay': 23}
+07:11:08 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(26.512), 'MdAPE': np.float64(17.502), 'MAE_ty': np.float64(5.585), 'RMSE_ty': np.float64(31.019), 'giay': 23}
+07:11:24 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(26.722), 'MdAPE': np.float64(17.743), 'MAE_ty': np.float64(5.7), 'RMSE_ty': np.float64(38.984), 'giay': 16}
+07:11:40 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(26.853), 'MdAPE': np.float64(17.848), 'MAE_ty': np.float64(5.568), 'RMSE_ty': np.float64(33.533), 'giay': 16}
+07:11:56 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(26.675), 'MdAPE': np.float64(17.632), 'MAE_ty': np.float64(5.62), 'RMSE_ty': np.float64(30.218), 'giay': 16}
+07:12:32 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(26.555), 'MdAPE': np.float64(17.649), 'MAE_ty': np.float64(5.697), 'RMSE_ty': np.float64(38.931), 'giay': 36}
+07:13:08 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(26.6), 'MdAPE': np.float64(17.578), 'MAE_ty': np.float64(5.494), 'RMSE_ty': np.float64(31.008), 'giay': 36}
+07:13:44 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(26.595), 'MdAPE': np.float64(17.574), 'MAE_ty': np.float64(5.609), 'RMSE_ty': np.float64(31.476), 'giay': 36}
+07:14:20 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(26.606), 'MdAPE': np.float64(17.612), 'MAE_ty': np.float64(5.731), 'RMSE_ty': np.float64(39.01), 'giay': 36}
+07:14:57 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(26.707), 'MdAPE': np.float64(17.552), 'MAE_ty': np.float64(5.558), 'RMSE_ty': np.float64(31.583), 'giay': 37}
+07:15:34 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(26.617), 'MdAPE': np.float64(17.487), 'MAE_ty': np.float64(5.646), 'RMSE_ty': np.float64(31.483), 'giay': 37}
+07:16:10 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(26.64), 'MdAPE': np.float64(17.628), 'MAE_ty': np.float64(5.739), 'RMSE_ty': np.float64(38.889), 'giay': 37}
+07:16:48 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(26.744), 'MdAPE': np.float64(17.672), 'MAE_ty': np.float64(5.536), 'RMSE_ty': np.float64(31.406), 'giay': 37}
+07:17:25 {'loai': 'nha', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(26.627), 'MdAPE': np.float64(17.553), 'MAE_ty': np.float64(5.657), 'RMSE_ty': np.float64(31.31), 'giay': 37}
+07:17:48 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(26.623), 'MdAPE': np.float64(17.766), 'MAE_ty': np.float64(5.71), 'RMSE_ty': np.float64(38.784), 'giay': 24}
+07:18:12 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(26.9), 'MdAPE': np.float64(17.777), 'MAE_ty': np.float64(5.561), 'RMSE_ty': np.float64(31.6), 'giay': 23}
+07:18:35 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(26.731), 'MdAPE': np.float64(17.635), 'MAE_ty': np.float64(5.67), 'RMSE_ty': np.float64(31.567), 'giay': 24}
+07:18:52 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(26.914), 'MdAPE': np.float64(17.96), 'MAE_ty': np.float64(5.708), 'RMSE_ty': np.float64(38.497), 'giay': 16}
+07:19:08 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(26.939), 'MdAPE': np.float64(17.851), 'MAE_ty': np.float64(5.553), 'RMSE_ty': np.float64(31.796), 'giay': 16}
+07:19:24 {'loai': 'nha', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(26.851), 'MdAPE': np.float64(17.713), 'MAE_ty': np.float64(5.617), 'RMSE_ty': np.float64(30.353), 'giay': 16}
+07:19:47 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(26.836), 'MdAPE': np.float64(17.701), 'MAE_ty': np.float64(5.756), 'RMSE_ty': np.float64(39.469), 'giay': 23}
+07:20:11 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(26.986), 'MdAPE': np.float64(17.732), 'MAE_ty': np.float64(5.581), 'RMSE_ty': np.float64(32.026), 'giay': 24}
+07:20:35 {'loai': 'nha', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(26.845), 'MdAPE': np.float64(17.641), 'MAE_ty': np.float64(5.767), 'RMSE_ty': np.float64(32.389), 'giay': 24}
+07:20:59 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(40.059), 'MdAPE': np.float64(21.657), 'MAE_ty': np.float64(9.227), 'RMSE_ty': np.float64(102.093), 'giay': 23}
+07:21:23 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(39.825), 'MdAPE': np.float64(21.852), 'MAE_ty': np.float64(7.877), 'RMSE_ty': np.float64(62.368), 'giay': 23}
+07:21:46 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(41.289), 'MdAPE': np.float64(21.797), 'MAE_ty': np.float64(10.421), 'RMSE_ty': np.float64(360.122), 'giay': 23}
+07:22:02 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(40.424), 'MdAPE': np.float64(21.884), 'MAE_ty': np.float64(9.552), 'RMSE_ty': np.float64(108.445), 'giay': 16}
+07:22:19 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(39.96), 'MdAPE': np.float64(21.996), 'MAE_ty': np.float64(7.831), 'RMSE_ty': np.float64(59.661), 'giay': 16}
+07:22:35 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.2, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(41.899), 'MdAPE': np.float64(22.012), 'MAE_ty': np.float64(10.505), 'RMSE_ty': np.float64(360.104), 'giay': 16}
+07:23:11 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(40.034), 'MdAPE': np.float64(21.53), 'MAE_ty': np.float64(9.321), 'RMSE_ty': np.float64(108.977), 'giay': 36}
+07:23:47 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(39.726), 'MdAPE': np.float64(21.756), 'MAE_ty': np.float64(7.847), 'RMSE_ty': np.float64(60.928), 'giay': 36}
+07:24:23 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.05, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(41.21), 'MdAPE': np.float64(21.693), 'MAE_ty': np.float64(10.359), 'RMSE_ty': np.float64(360.3), 'giay': 36}
+07:25:00 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 1, 'MAPE': np.float64(39.881), 'MdAPE': np.float64(21.237), 'MAE_ty': np.float64(9.281), 'RMSE_ty': np.float64(106.87), 'giay': 36}
+07:25:36 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 2, 'MAPE': np.float64(39.338), 'MdAPE': np.float64(21.358), 'MAE_ty': np.float64(7.795), 'RMSE_ty': np.float64(60.685), 'giay': 37}
+07:26:13 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 3, 'vong': 3, 'MAPE': np.float64(40.916), 'MdAPE': np.float64(21.2), 'MAE_ty': np.float64(10.334), 'RMSE_ty': np.float64(359.696), 'giay': 37}
+07:26:50 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(39.771), 'MdAPE': np.float64(21.209), 'MAE_ty': np.float64(9.132), 'RMSE_ty': np.float64(98.842), 'giay': 37}
+07:27:27 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(39.29), 'MdAPE': np.float64(21.406), 'MAE_ty': np.float64(7.874), 'RMSE_ty': np.float64(62.579), 'giay': 37}
+07:28:04 {'loai': 'dat', 'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(40.685), 'MdAPE': np.float64(21.161), 'MAE_ty': np.float64(10.361), 'RMSE_ty': np.float64(359.73), 'giay': 37}
+07:28:27 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(39.997), 'MdAPE': np.float64(21.48), 'MAE_ty': np.float64(9.385), 'RMSE_ty': np.float64(105.323), 'giay': 24}
+07:28:51 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(39.646), 'MdAPE': np.float64(21.666), 'MAE_ty': np.float64(7.912), 'RMSE_ty': np.float64(63.547), 'giay': 24}
+07:29:14 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(41.158), 'MdAPE': np.float64(21.452), 'MAE_ty': np.float64(10.38), 'RMSE_ty': np.float64(359.537), 'giay': 24}
+07:29:31 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 1, 'MAPE': np.float64(40.949), 'MdAPE': np.float64(22.214), 'MAE_ty': np.float64(9.522), 'RMSE_ty': np.float64(109.532), 'giay': 16}
+07:29:47 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 2, 'MAPE': np.float64(40.673), 'MdAPE': np.float64(22.504), 'MAE_ty': np.float64(7.917), 'RMSE_ty': np.float64(60.763), 'giay': 16}
+07:30:03 {'loai': 'dat', 'depth': 6, 'learning_rate': 0.1, 'l2_leaf_reg': 10, 'vong': 3, 'MAPE': np.float64(42.384), 'MdAPE': np.float64(22.537), 'MAE_ty': np.float64(10.526), 'RMSE_ty': np.float64(360.619), 'giay': 16}
+07:30:27 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 1, 'MAPE': np.float64(40.016), 'MdAPE': np.float64(21.405), 'MAE_ty': np.float64(9.34), 'RMSE_ty': np.float64(101.657), 'giay': 24}
+07:30:50 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 2, 'MAPE': np.float64(39.84), 'MdAPE': np.float64(21.622), 'MAE_ty': np.float64(7.926), 'RMSE_ty': np.float64(62.468), 'giay': 24}
+07:31:14 {'loai': 'dat', 'depth': 8, 'learning_rate': 0.2, 'l2_leaf_reg': 1, 'vong': 3, 'MAPE': np.float64(41.109), 'MdAPE': np.float64(21.308), 'MAE_ty': np.float64(10.456), 'RMSE_ty': np.float64(359.874), 'giay': 24}
+===== hoc_dan 07:31:14
+07:31:51 {'loai': 'chung_cu', 'phan_tram': 5, 'so_tin': 11460, 'MAPE_train': np.float64(15.961), 'MAPE_valid': np.float64(17.966), 'MdAPE_train': np.float64(11.269), 'MdAPE_valid': np.float64(12.479)}
+07:32:28 {'loai': 'chung_cu', 'phan_tram': 10, 'so_tin': 22920, 'MAPE_train': np.float64(15.398), 'MAPE_valid': np.float64(16.74), 'MdAPE_train': np.float64(10.857), 'MdAPE_valid': np.float64(11.481)}
+07:32:52 {'loai': 'chung_cu', 'phan_tram': 25, 'so_tin': 57300, 'MAPE_train': np.float64(11.984), 'MAPE_valid': np.float64(13.591), 'MdAPE_train': np.float64(8.096), 'MdAPE_valid': np.float64(8.841)}
+07:33:18 {'loai': 'chung_cu', 'phan_tram': 50, 'so_tin': 114600, 'MAPE_train': np.float64(11.847), 'MAPE_valid': np.float64(12.948), 'MdAPE_train': np.float64(7.927), 'MdAPE_valid': np.float64(8.302)}
+07:33:51 {'loai': 'chung_cu', 'phan_tram': 100, 'so_tin': 229200, 'MAPE_train': np.float64(11.851), 'MAPE_valid': np.float64(12.475), 'MdAPE_train': np.float64(7.8), 'MdAPE_valid': np.float64(7.96)}
+07:34:41 {'loai': 'nha', 'phan_tram': 5, 'so_tin': 39857, 'MAPE_train': np.float64(26.857), 'MAPE_valid': np.float64(27.411), 'MdAPE_train': np.float64(17.963), 'MdAPE_valid': np.float64(18.364)}
+07:35:06 {'loai': 'nha', 'phan_tram': 10, 'so_tin': 79713, 'MAPE_train': np.float64(23.978), 'MAPE_valid': np.float64(26.264), 'MdAPE_train': np.float64(16.442), 'MdAPE_valid': np.float64(17.542)}
+07:35:37 {'loai': 'nha', 'phan_tram': 25, 'so_tin': 199283, 'MAPE_train': np.float64(24.645), 'MAPE_valid': np.float64(25.678), 'MdAPE_train': np.float64(16.648), 'MdAPE_valid': np.float64(17.197)}
+07:36:27 {'loai': 'nha', 'phan_tram': 50, 'so_tin': 398566, 'MAPE_train': np.float64(24.813), 'MAPE_valid': np.float64(25.388), 'MdAPE_train': np.float64(16.767), 'MdAPE_valid': np.float64(17.108)}
+07:37:55 {'loai': 'nha', 'phan_tram': 100, 'so_tin': 797131, 'MAPE_train': np.float64(24.8), 'MAPE_valid': np.float64(25.134), 'MdAPE_train': np.float64(16.606), 'MdAPE_valid': np.float64(16.834)}
+07:38:28 {'loai': 'dat', 'phan_tram': 5, 'so_tin': 8782, 'MAPE_train': np.float64(37.923), 'MAPE_valid': np.float64(44.895), 'MdAPE_train': np.float64(23.224), 'MdAPE_valid': np.float64(25.28)}
+07:39:03 {'loai': 'dat', 'phan_tram': 10, 'so_tin': 17565, 'MAPE_train': np.float64(36.923), 'MAPE_valid': np.float64(42.292), 'MdAPE_train': np.float64(22.485), 'MdAPE_valid': np.float64(23.757)}
+07:39:40 {'loai': 'dat', 'phan_tram': 25, 'so_tin': 43912, 'MAPE_train': np.float64(38.103), 'MAPE_valid': np.float64(41.054), 'MdAPE_train': np.float64(22.404), 'MdAPE_valid': np.float64(22.866)}
+07:40:04 {'loai': 'dat', 'phan_tram': 50, 'so_tin': 87825, 'MAPE_train': np.float64(34.341), 'MAPE_valid': np.float64(39.104), 'MdAPE_train': np.float64(20.617), 'MdAPE_valid': np.float64(21.593)}
+07:40:33 {'loai': 'dat', 'phan_tram': 100, 'so_tin': 175650, 'MAPE_train': np.float64(35.414), 'MAPE_valid': np.float64(38.291), 'MdAPE_train': np.float64(20.363), 'MdAPE_valid': np.float64(21.141)}
+===== moc_gia 07:40:33
+07:41:08 {'loai': 'chung_cu', 'so_buoc': 2, 'moc_duoi': 21.48, 'moc_tren': 263.05, 'so_train': 226467, 'so_valid': 32329, 'MAPE': np.float64(11.979), 'MdAPE': np.float64(7.835), 'MAE_ty': np.float64(0.89), 'RMSE_ty': np.float64(2.622)}
+07:41:41 {'loai': 'chung_cu', 'so_buoc': 3, 'moc_duoi': 13.015, 'moc_tren': 434.15, 'so_train': 229200, 'so_valid': 32329, 'MAPE': np.float64(12.139), 'MdAPE': np.float64(7.971), 'MAE_ty': np.float64(0.908), 'RMSE_ty': np.float64(2.643)}
+07:42:14 {'loai': 'chung_cu', 'so_buoc': 4, 'moc_duoi': 7.886, 'moc_tren': 716.541, 'so_train': 229961, 'so_valid': 32329, 'MAPE': np.float64(12.258), 'MdAPE': np.float64(8.067), 'MAE_ty': np.float64(0.921), 'RMSE_ty': np.float64(2.609)}
+07:43:48 {'loai': 'nha', 'so_buoc': 2, 'moc_duoi': 20.769, 'moc_tren': 1374.942, 'so_train': 793852, 'so_valid': 112318, 'MAPE': np.float64(24.492), 'MdAPE': np.float64(16.73), 'MAE_ty': np.float64(4.855), 'RMSE_ty': np.float64(19.086)}
+07:45:16 {'loai': 'nha', 'so_buoc': 3, 'moc_duoi': 8.979, 'moc_tren': 3180.241, 'so_train': 797131, 'so_valid': 112318, 'MAPE': np.float64(24.562), 'MdAPE': np.float64(16.834), 'MAE_ty': np.float64(4.897), 'RMSE_ty': np.float64(18.775)}
+07:46:47 {'loai': 'nha', 'so_buoc': 4, 'moc_duoi': 3.882, 'moc_tren': 7355.897, 'so_train': 798570, 'so_valid': 112318, 'MAPE': np.float64(24.564), 'MdAPE': np.float64(16.879), 'MAE_ty': np.float64(4.899), 'RMSE_ty': np.float64(18.696)}
+07:47:17 {'loai': 'dat', 'so_buoc': 2, 'moc_duoi': 3.562, 'moc_tren': 1324.005, 'so_train': 173400, 'so_valid': 24744, 'MAPE': np.float64(32.873), 'MdAPE': np.float64(20.531), 'MAE_ty': np.float64(6.941), 'RMSE_ty': np.float64(45.866)}
+07:47:46 {'loai': 'dat', 'so_buoc': 3, 'moc_duoi': 1.091, 'moc_tren': 4324.391, 'so_train': 175650, 'so_valid': 24744, 'MAPE': np.float64(32.739), 'MdAPE': np.float64(20.764), 'MAE_ty': np.float64(7.067), 'RMSE_ty': np.float64(49.478)}
+07:48:15 {'loai': 'dat', 'so_buoc': 4, 'moc_duoi': 0.334, 'moc_tren': 14124.084, 'so_train': 176106, 'so_valid': 24744, 'MAPE': np.float64(32.879), 'MdAPE': np.float64(20.902), 'MAE_ty': np.float64(7.139), 'RMSE_ty': np.float64(48.269)}
+XONG 07:48:15

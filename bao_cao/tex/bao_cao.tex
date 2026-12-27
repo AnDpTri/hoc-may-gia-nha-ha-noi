@@ -1,0 +1,139 @@
+% Khung dựng lại theo PDF "Mau bao cao mon Hoc may" (số đo lấy bằng PyMuPDF)
+\documentclass[a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm,footskip=31pt,headheight=0pt,headsep=0pt]{geometry}
+\usepackage{graphicx,longtable,booktabs,array,calc,etoolbox,amsmath,amssymb}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{xanh}{HTML}{257DE0}
+\definecolor{cam}{HTML}{F47230}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+
+% ---------- cỡ chữ: thân 13pt, cách dòng 20,2pt ----------
+\renewcommand{\normalsize}{\fontsize{13pt}{20.2pt}\selectfont}
+\newcommand{\cochu}[1]{\fontsize{#1}{1.2\dimexpr #1\relax}\selectfont}
+\normalsize
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\frenchspacing
+
+% ---------- số trang giữa chân trang, 12pt ----------
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\fontsize{12pt}{14pt}\selectfont\thepage}}
+\pagestyle{plain}
+
+% ---------- tên gọi tiếng Việt ----------
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\appendixname}{PHỤ LỤC}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% ---------- tiêu đề chương: "CHƯƠNG 1" rồi tên chương, 14pt đậm ----------
+\titleformat{\chapter}[display]{\centering\bfseries\fontsize{14pt}{23.3pt}\selectfont}{\chaptertitlename\ \thechapter}{4.1pt}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[display]{\vspace*{-29pt}\centering\bfseries\fontsize{14pt}{23.3pt}\selectfont}{}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{2pt}{18.5pt}
+\titleformat{\section}{\bfseries\fontsize{14pt}{20.2pt}\selectfont}{\thesection.}{0.35em}{}
+\titlespacing*{\section}{0pt}{15.3pt}{6pt}
+\titleformat{\subsection}{\bfseries\fontsize{13pt}{20.2pt}\selectfont}{\thesubsection.}{0.35em}{}
+\titlespacing*{\subsection}{0pt}{11.9pt}{6pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- mục lục ----------
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchappresnum}{Chương }
+\renewcommand{\cftchapaftersnum}{.}
+\renewcommand{\cftchapaftersnumb}{}
+\newlength{\rongchuong}\settowidth{\rongchuong}{\bfseries Chương 1.\ }
+\newlength{\rongphuluc}\settowidth{\rongphuluc}{\bfseries Phụ lục A.\ }
+\setlength{\cftchapnumwidth}{\rongchuong}
+\setlength{\cftbeforechapskip}{8.8pt}
+\setlength{\cftsecindent}{19.5pt}
+\renewcommand{\cftsecaftersnum}{.}
+\setlength{\cftsecnumwidth}{2.4em}
+\setlength{\cftbeforesecskip}{2.8pt}
+\setlength{\cftsubsecindent}{38.9pt}
+\renewcommand{\cftsubsecaftersnum}{.}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\setlength{\cftbeforesubsecskip}{2.8pt}
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cftfigindent}{0pt}
+\newlength{\ronghinh}\settowidth{\ronghinh}{Hình 3.10.\ }\setlength{\cftfignumwidth}{\ronghinh}
+\setlength{\cftbeforefigskip}{6pt}
+\renewcommand{\cfttabpresnum}{Bảng }
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cfttabindent}{0pt}
+\newlength{\rongbang}\settowidth{\rongbang}{Bảng 3.20.\ \ }\addtolength{\rongbang}{4pt}\setlength{\cfttabnumwidth}{\rongbang}
+\setlength{\cftbeforetabskip}{6pt}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14pt}{20pt}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14pt}{20pt}\selectfont}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14pt}{20pt}\selectfont}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{-1.7pt}
+\setlength{\cftaftertoctitleskip}{31.4pt}
+\setlength{\cftbeforeloftitleskip}{2pt}
+\setlength{\cftafterloftitleskip}{37.3pt}
+\setlength{\cftbeforelottitleskip}{2pt}
+\setlength{\cftafterlottitleskip}{36pt}
+% ghi mục không đánh số vào mục lục, in hoa đậm
+\newcommand{\mucrieng}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+
+% ---------- chú thích: nhãn đậm, nội dung thường, căn giữa ----------
+\captionsetup{font=normalsize,labelfont=bf,labelsep=period,justification=centering,singlelinecheck=false}
+\captionsetup[table]{skip=8pt,position=top}
+\captionsetup[figure]{skip=8pt}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% ---------- danh sách ----------
+\setlist[itemize]{label=\textbullet,leftmargin=45pt,labelsep=6pt,itemsep=0pt,topsep=0pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=45pt,itemsep=0pt,topsep=0pt,parsep=0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+% ---------- macro pandoc ----------
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}\else\usebox{\pandoc@box}\fi}
+\makeatother
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.2}
+
+% ---------- tài liệu tham khảo: số lùi 6,5pt, dòng sau thụt treo ----------
+\newenvironment{thamkhao}{\begin{list}{}{\setlength{\leftmargin}{27.6pt}\setlength{\itemindent}{-21.1pt}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{7pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}}}{\end{list}}
+\newcounter{none}
+\setlength{\heavyrulewidth}{1.04pt}\setlength{\lightrulewidth}{0.65pt}
+
+% chỗ chưa viết: chữ xám, ghi định viết gì
+\newcommand{\chua}[1]{{\noindent\color{gray}\textit{[Chưa viết] #1}\par}}
+
+% trích dẫn: \tl{khóa} in ra [số]
+\newcommand{\tl}[1]{[\ref{tl:#1}]}
+
+\begin{document}
+\input{dau.tex}
+\input{than.tex}
+\end{document}

@@ -7,13 +7,37 @@ __pycache__/
 # Dữ liệu gốc tải từ Hugging Face (~1,7 GB) — notebook 01 tự tải lại vào đây khi chạy trên máy
 raw_parquet/
 # Bản CSV của dữ liệu sạch (137 MB, vượt giới hạn 100 MB của GitHub); bản .parquet cùng nội dung đã có
-data_processed/02_hanoi_nhapho_clean.csv
+bai_cu/data_processed/02_hanoi_nhapho_clean.csv
 
 # File nén dự án tải từ Google Drive
 ML_house_price-*.zip
 
 *.joblib
-!models/*.joblib
+!bai_cu/models/*.joblib
 
 # Gói nộp bài (tạo từ thư mục dự án)
 Nop_bai/
+
+# Du lieu da loc, tao lai duoc bang notebook 03
+du_lieu/
+
+# File tam khi xuat bao cao
+bao_cao/tex/*.aux
+bao_cao/tex/*.log
+bao_cao/tex/*.toc
+bao_cao/tex/*.lof
+bao_cao/tex/*.lot
+bao_cao/tex/*.out
+
+catboost_info/
+ket_qua/*.cbm
+# Model gon cho demo thi giu lai
+!ket_qua/demo_*.cbm
+
+# Tai lieu cua giang vien, khong dua len GitHub
+tai_lieu/mon_hoc/
+tai_lieu/tieu_chi_cham_hoc_may.txt
+
+# Ban PDF trung voi bao_cao/bao_cao.pdf va file tam
+bao_cao/tex/bao_cao.pdf
+bao_cao/tex/l.txt

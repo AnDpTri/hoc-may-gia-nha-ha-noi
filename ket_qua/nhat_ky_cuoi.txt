@@ -1,0 +1,49 @@
+07:48:30 chung_cu Thêm tên đường ['area', 'ngay', 'bedroom_count', 'bathroom_count', 'thanh_pho', 'quan', 'phuong', 'du_an', 'duong'] {'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1.0}
+07:53:26 xong CatBoost, số cây: 4530
+        loai                 tap               model  so_tin   MAPE  MdAPE  MAE_ty  RMSE_ty
+0   chung_cu               train            Baseline   65491  15.27   9.80    1.17     5.06
+1   chung_cu               train  Hồi quy tuyến tính   65491  12.90   8.18    1.04     7.04
+2   chung_cu               train            CatBoost   65491   8.50   5.55    0.67     3.43
+3   chung_cu               valid            Baseline   32745  15.51   9.84    1.16     3.01
+4   chung_cu               valid  Hồi quy tuyến tính   32745  13.31   8.37    1.03     3.20
+5   chung_cu               valid            CatBoost   32745  10.81   6.61    0.85     2.99
+6   chung_cu                test            Baseline   65491  15.30   9.86    1.18     6.54
+7   chung_cu  test, căn chưa gặp            Baseline   19498  17.75  11.33    1.76    11.58
+8   chung_cu                test  Hồi quy tuyến tính   65491  13.15   8.30    1.16    28.88
+9   chung_cu  test, căn chưa gặp  Hồi quy tuyến tính   19498  15.71   9.80    1.98    52.87
+10  chung_cu                test            CatBoost   65491  10.70   6.65    0.99    28.96
+11  chung_cu  test, căn chưa gặp            CatBoost   19498  13.11   8.20    1.76    53.00 
+ {'so': ['area', 'ngay', 'bedroom_count', 'bathroom_count'], 'chu': ['thanh_pho', 'quan', 'phuong', 'du_an', 'duong'], 'bo_dac_trung': 'Thêm tên đường', 'tham_so': {'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1.0}, 'so_cay_cuoi': 4530, 'so_cay_demo': 1499, 'ti_le_10': 0.8472035391923972, 'ti_le_90': 1.1822973088735014, 'MAPE_valid_demo': np.float64(11.847583395158074), 'MB_demo': 25.2, 'giay': 337}
+07:54:08 nha Thêm tất cả cột để dành ['area', 'ngay', 'bedroom_count', 'bathroom_count', 'floor_count', 'frontage_width', 'road_width', 'thanh_pho', 'quan', 'phuong', 'duong'] {'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3.0}
+08:05:38 xong CatBoost, số cây: 6000
+   loai                 tap               model  so_tin   MAPE  MdAPE  MAE_ty  RMSE_ty
+0   nha               train            Baseline  225899  29.21  18.47    5.53    29.96
+1   nha               train  Hồi quy tuyến tính  225899  28.50  19.16    5.59    29.62
+2   nha               train            CatBoost  225899  20.82  13.86    4.08    20.87
+3   nha               valid            Baseline  112735  29.82  19.25    5.68    26.81
+4   nha               valid  Hồi quy tuyến tính  112735  28.48  19.32    5.56    25.36
+5   nha               valid            CatBoost  112735  22.43  14.71    4.61    20.87
+6   nha                test            Baseline  225899  30.19  19.12    5.95    63.86
+7   nha  test, căn chưa gặp            Baseline  182463  31.12  19.52    6.10    70.28
+8   nha                test  Hồi quy tuyến tính  225899  28.75  19.21    5.70    37.15
+9   nha  test, căn chưa gặp  Hồi quy tuyến tính  182463  29.35  19.43    5.77    40.04
+10  nha                test            CatBoost  225899  22.55  14.55    4.69    35.25
+11  nha  test, căn chưa gặp            CatBoost  182463  22.99  14.80    4.80    38.42 
+ {'so': ['area', 'ngay', 'bedroom_count', 'bathroom_count', 'floor_count', 'frontage_width', 'road_width'], 'chu': ['thanh_pho', 'quan', 'phuong', 'duong'], 'bo_dac_trung': 'Thêm tất cả cột để dành', 'tham_so': {'depth': 8, 'learning_rate': 0.1, 'l2_leaf_reg': 3.0}, 'so_cay_cuoi': 6000, 'so_cay_demo': 1500, 'ti_le_10': 0.7162001185528811, 'ti_le_90': 1.412660055302194, 'MAPE_valid_demo': np.float64(23.90627076231551), 'MB_demo': 6.9, 'giay': 776}
+08:07:04 dat Thêm tất cả cột để dành ['area', 'ngay', 'frontage_width', 'road_width', 'thanh_pho', 'quan', 'phuong', 'duong', 'huong_nha'] {'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1.0}
+08:11:09 xong CatBoost, số cây: 4068
+   loai                 tap               model  so_tin   MAPE  MdAPE  MAE_ty  RMSE_ty
+0   dat               train            Baseline   50184  51.96  22.69   16.20   972.09
+1   dat               train  Hồi quy tuyến tính   50184  39.80  20.32   16.31  2004.64
+2   dat               train            CatBoost   50184  23.65  13.73   13.51  1993.97
+3   dat               valid            Baseline   25068  50.29  22.65   11.95   288.07
+4   dat               valid  Hồi quy tuyến tính   25068  40.21  20.95    9.01   257.05
+5   dat               valid            CatBoost   25068  34.09  17.59    8.42   259.37
+6   dat                test            Baseline   50184  51.61  22.75   33.51  5004.65
+7   dat  test, căn chưa gặp            Baseline   30185  60.42  24.10   51.46  6452.54
+8   dat                test  Hồi quy tuyến tính   50184  41.26  20.89   11.96  1023.83
+9   dat  test, căn chưa gặp  Hồi quy tuyến tính   30185  46.25  22.39   16.59  1319.91
+10  dat                test            CatBoost   50184  35.52  17.71   11.31  1025.48
+11  dat  test, căn chưa gặp            CatBoost   30185  40.92  19.47   16.11  1322.11 
+ {'so': ['area', 'ngay', 'frontage_width', 'road_width'], 'chu': ['thanh_pho', 'quan', 'phuong', 'duong', 'huong_nha'], 'bo_dac_trung': 'Thêm tất cả cột để dành', 'tham_so': {'depth': 10, 'learning_rate': 0.1, 'l2_leaf_reg': 1.0}, 'so_cay_cuoi': 4068, 'so_cay_demo': 1500, 'ti_le_10': 0.6636998692443692, 'ti_le_90': 1.5316301260868366, 'MAPE_valid_demo': np.float64(35.375398824716974), 'MB_demo': 25.3, 'giay': 281}
+XONG 08:11:46
